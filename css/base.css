@@ -1,0 +1,498 @@
+/* ==========================================================================
+   AsterPrice — base.css
+   Design tokens, CSS reset, typography, color utilities
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. FONT REFERENCES
+   -------------------------------------------------------------------------- */
+
+/* Inter is loaded from Google Fonts in the HTML <head>:
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+   Local @font-face fallback declarations follow in case the above is absent. */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: local('Inter');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 100 800;
+  font-display: swap;
+  src: local('JetBrains Mono');
+}
+
+/* --------------------------------------------------------------------------
+   2. CSS CUSTOM PROPERTIES — LIGHT MODE (:root)
+   -------------------------------------------------------------------------- */
+
+:root {
+
+  /* --- Surface & Background --- */
+  --color-bg:               #F7F7F8;
+  --color-surface:          #FFFFFF;
+  --color-surface-raised:   #FFFFFF;
+  --color-surface-sunken:   #F0F0F2;
+  --color-surface-overlay:  rgba(255, 255, 255, 0.85);
+
+  /* --- Border --- */
+  --color-border-default:   #E5E5EA;
+  --color-border-strong:    #CDCDD6;
+
+  /* --- Indigo (brand primary) --- */
+  --color-indigo-50:        #EFEEFD;
+  --color-indigo-100:       #DDD9FB;
+  --color-indigo-200:       #BEBBF7;
+  --color-indigo-300:       #9E98F2;
+  --color-indigo-400:       #7E77EE;
+  --color-indigo-500:       #6C63FF;
+  --color-indigo-600:       #5A52D5;
+  --color-indigo-700:       #4840AA;
+  --color-indigo-800:       #362E7F;
+  --color-indigo-900:       #241E54;
+
+  /* --- Coral (accent / warning) --- */
+  --color-coral-50:         #FFF0F0;
+  --color-coral-100:        #FFE0E0;
+  --color-coral-300:        #FFA5A5;
+  --color-coral-500:        #FF6B6B;
+  --color-coral-600:        #E05555;
+  --color-coral-700:        #C04040;
+
+  /* --- Teal (positive / success) --- */
+  --color-teal-50:          #F0FAFA;
+  --color-teal-100:         #D9F3F3;
+  --color-teal-300:         #8FE0DF;
+  --color-teal-500:         #4ECDC4;
+  --color-teal-600:         #3AADAA;
+  --color-teal-700:         #2A8D8A;
+
+  /* --- Amber (caution) --- */
+  --color-amber-50:         #FFFBF0;
+  --color-amber-100:        #FFF3D0;
+  --color-amber-200:        #FFE49A;
+  --color-amber-300:        #FFD980;
+  --color-amber-500:        #FFD93D;
+  --color-amber-600:        #E0BC00;
+  --color-amber-700:        #B89900;
+
+  /* --- Red (error / destructive) --- */
+  --color-red-50:           #FFF5F5;
+  --color-red-100:          #FFE8E8;
+  --color-red-200:          #FFBBBB;
+  --color-red-300:          #FF9999;
+  --color-red-500:          #FF4757;
+  --color-red-600:          #E0303E;
+  --color-red-700:          #C02030;
+
+  /* --- Text --- */
+  --color-text-primary:     #1A1A2E;
+  --color-text-secondary:   #64748B;
+  --color-text-tertiary:    #94A3B8;
+  --color-text-inverse:     #FFFFFF;
+  --color-text-link:        #6C63FF;
+
+  /* --- Typography --- */
+  --font-text: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', monospace;
+
+  /* --- Spacing (4px grid) --- */
+  --space-1:   4px;
+  --space-2:   8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-7:  28px;
+  --space-8:  32px;
+  --space-9:  36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 96px;
+
+  /* --- Border Radius --- */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:  12px;
+  --radius-lg:  16px;
+  --radius-xl:  20px;
+  --radius-full: 9999px;
+
+  /* --- Shadows --- */
+  --shadow-low:        0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-card:       0 4px 16px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+  --shadow-raised:     0 8px 32px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.05);
+  --shadow-overlay:    0 16px 48px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  --shadow-focus:      0 0 0 3px rgba(108, 99, 255, 0.25);
+  --shadow-focus-outer: 0 0 0 1px #6C63FF;
+  --shadow-error:      0 0 0 3px rgba(255, 71, 87, 0.20);
+
+  /* --- Motion Easing --- */
+  --ease-entrance: cubic-bezier(0.00, 0.00, 0.20, 1.0);
+  --ease-exit:     cubic-bezier(0.40, 0.00, 1.00, 1.0);
+  --ease-standard: cubic-bezier(0.40, 0.00, 0.20, 1.0);
+  --ease-spring:   cubic-bezier(0.34, 1.56, 0.64, 1.0);
+
+  /* --- Motion Duration --- */
+  --dur-instant:  80ms;
+  --dur-fast:    150ms;
+  --dur-normal:  200ms;
+  --dur-slow:    300ms;
+  --dur-slower:  400ms;
+  --dur-count:   800ms;
+
+  /* --- Z-Index Scale --- */
+  --z-base:     0;
+  --z-sticky:   10;
+  --z-dropdown: 100;
+  --z-modal:    200;
+  --z-toast:    300;
+  --z-palette:  400;
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK MODE OVERRIDES
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] {
+  --color-bg:              #0F0F13;
+  --color-surface:         #1A1A24;
+  --color-surface-raised:  #22222E;
+  --color-surface-sunken:  #13131A;
+  --color-surface-overlay: rgba(34, 34, 46, 0.90);
+  --color-border-default:  #2A2A38;
+  --color-border-strong:   #3A3A50;
+
+  --color-text-primary:    #F0F0F8;
+  --color-text-secondary:  #8896A8;
+  --color-text-tertiary:   #555B6E;
+  --color-text-link:       #9E98F2;
+}
+
+/* --------------------------------------------------------------------------
+   4. MODERN CSS RESET
+   -------------------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+[hidden] { display: none !important; }
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  height: 100%;
+}
+
+body {
+  font-family: var(--font-text);
+  background-color: var(--color-bg);
+  color: var(--color-text-primary);
+  line-height: 1.5;
+  min-height: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img,
+svg,
+video,
+canvas,
+audio,
+iframe,
+embed,
+object {
+  display: block;
+  max-width: 100%;
+}
+
+input,
+button,
+select,
+textarea,
+optgroup {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: var(--color-text-link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+p {
+  max-width: 72ch;
+}
+
+textarea {
+  resize: vertical;
+}
+
+select {
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+/* --------------------------------------------------------------------------
+   5. CUSTOM SCROLLBAR (WebKit)
+   -------------------------------------------------------------------------- */
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* Firefox scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-strong) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   6. FOCUS STYLES
+   -------------------------------------------------------------------------- */
+
+:focus-visible {
+  outline: 2px solid var(--color-indigo-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-xs);
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   7. TYPOGRAPHY UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+
+/* Display */
+.text-display {
+  font-size: 48px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* Headings */
+.text-h1 {
+  font-size: 36px;
+  line-height: 1.11;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-h2 {
+  font-size: 28px;
+  line-height: 1.21;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.text-h3 {
+  font-size: 22px;
+  line-height: 1.27;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-h4 {
+  font-size: 18px;
+  line-height: 1.33;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.text-h5 {
+  font-size: 16px;
+  line-height: 1.375;
+  font-weight: 600;
+}
+
+/* Body */
+.text-body-lg {
+  font-size: 17px;
+  line-height: 1.53;
+}
+
+.text-body {
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.text-body-sm {
+  font-size: 13px;
+  line-height: 1.54;
+}
+
+/* Labels */
+.text-label-lg {
+  font-size: 14px;
+  line-height: 1.43;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.text-label {
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.text-label-sm {
+  font-size: 11px;
+  line-height: 1.45;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.text-caption {
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+}
+
+/* Pricing — monospaced */
+.text-price-display {
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-family: var(--font-mono);
+}
+
+.text-price-lg {
+  font-size: 28px;
+  line-height: 1.14;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  font-family: var(--font-mono);
+}
+
+.text-price-md {
+  font-size: 20px;
+  line-height: 1.2;
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+.text-price-sm {
+  font-size: 15px;
+  line-height: 1.33;
+  font-weight: 500;
+  font-family: var(--font-mono);
+}
+
+.text-price-xs {
+  font-size: 13px;
+  line-height: 1.38;
+  font-family: var(--font-mono);
+}
+
+.text-data {
+  font-size: 13px;
+  line-height: 1.38;
+  font-family: var(--font-mono);
+}
+
+/* --------------------------------------------------------------------------
+   8. COLOR UTILITY CLASSES
+   -------------------------------------------------------------------------- */
+
+.text-primary   { color: var(--color-text-primary); }
+.text-secondary { color: var(--color-text-secondary); }
+.text-tertiary  { color: var(--color-text-tertiary); }
+.text-inverse   { color: var(--color-text-inverse); }
+.text-link      { color: var(--color-text-link); }
+.text-indigo    { color: var(--color-indigo-500); }
+.text-coral     { color: var(--color-coral-500); }
+.text-teal      { color: var(--color-teal-600); }
+.text-amber     { color: var(--color-amber-600); }
+.text-red       { color: var(--color-red-500); }
+
+/* Background fills */
+.bg-surface         { background-color: var(--color-surface); }
+.bg-surface-raised  { background-color: var(--color-surface-raised); }
+.bg-surface-sunken  { background-color: var(--color-surface-sunken); }
+.bg-indigo          { background-color: var(--color-indigo-500); }
+.bg-indigo-subtle   { background-color: var(--color-indigo-50); }
+.bg-coral           { background-color: var(--color-coral-500); }
+.bg-coral-subtle    { background-color: var(--color-coral-50); }
+.bg-teal            { background-color: var(--color-teal-500); }
+.bg-teal-subtle     { background-color: var(--color-teal-50); }
+.bg-amber           { background-color: var(--color-amber-500); }
+.bg-amber-subtle    { background-color: var(--color-amber-50); }
+.bg-red             { background-color: var(--color-red-500); }
+.bg-red-subtle      { background-color: var(--color-red-50); }
+
+/* --------------------------------------------------------------------------
+   9. REDUCED MOTION
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

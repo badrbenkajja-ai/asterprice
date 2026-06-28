@@ -1,0 +1,588 @@
+/* ==========================================================================
+   AsterPrice — animations.css
+   All @keyframes, transitions, splash screen, stagger, page transitions
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. @KEYFRAMES
+   -------------------------------------------------------------------------- */
+
+/* Toast: slide up from bottom-right */
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Toast: slide out to right */
+@keyframes toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(20px) scale(0.95);
+  }
+}
+
+/* Modal: scale in from slightly smaller */
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+/* Modal: scale out */
+@keyframes modal-out {
+  from {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.94) translateY(8px);
+  }
+}
+
+/* Fade backdrop out */
+@keyframes fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+/* Simple fade in */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Fade in + translate up */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Fade in + translate down (dropdown menus) */
+@keyframes fade-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Pulsing ring (e.g., around margin ring on attention) */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.8;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.15);
+    opacity: 0;
+  }
+}
+
+/* Splash screen: logo mark drawing in */
+@keyframes splash-mark-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.7) rotate(-8deg);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.05) rotate(2deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+/* Splash screen: continuous subtle pulse */
+@keyframes splash-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.04);
+    opacity: 0.85;
+  }
+}
+
+/* Infinite spin (loading) */
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Skeleton loading shimmer */
+@keyframes skeleton-pulse {
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400px 0;
+  }
+}
+
+/* Section expand (accordion open) */
+@keyframes section-expand {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Insight card entrance */
+@keyframes insight-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Badge count pop */
+@keyframes count-badge {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* Number flash on value update */
+@keyframes number-flash {
+  0% {
+    color: inherit;
+    background: transparent;
+  }
+  30% {
+    color: var(--color-indigo-700);
+    background: var(--color-indigo-100);
+    border-radius: var(--radius-xs);
+  }
+  100% {
+    color: inherit;
+    background: transparent;
+  }
+}
+
+/* Slide in from left (page transition) */
+@keyframes page-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Slide out to left */
+@keyframes page-slide-out {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+}
+
+/* Health ring fill animation */
+@keyframes ring-fill-in {
+  from {
+    stroke-dashoffset: 314;
+  }
+}
+
+/* Slide down (notification, banner) */
+@keyframes slide-down {
+  from {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Slide up (dismiss) */
+@keyframes slide-up {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+/* Price reveal (onboarding) */
+@keyframes price-reveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.6) translateY(8px);
+    filter: blur(4px);
+  }
+  70% {
+    transform: scale(1.04);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. PAGE TRANSITIONS
+   -------------------------------------------------------------------------- */
+
+.page-enter {
+  animation: page-slide-in var(--dur-normal) var(--ease-entrance) both;
+}
+
+.page-exit {
+  animation: page-slide-out var(--dur-fast) var(--ease-exit) both;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   3. STAGGER CHILDREN
+   -------------------------------------------------------------------------- */
+
+.stagger-children > * {
+  animation: fade-in-up var(--dur-normal) var(--ease-entrance) both;
+}
+
+.stagger-children > *:nth-child(1) { animation-delay:   0ms; }
+.stagger-children > *:nth-child(2) { animation-delay:  50ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 100ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 150ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 200ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 250ms; }
+
+/* Faster stagger variant */
+.stagger-fast > * {
+  animation: fade-in-up var(--dur-fast) var(--ease-entrance) both;
+}
+
+.stagger-fast > *:nth-child(1) { animation-delay:  0ms; }
+.stagger-fast > *:nth-child(2) { animation-delay: 30ms; }
+.stagger-fast > *:nth-child(3) { animation-delay: 60ms; }
+.stagger-fast > *:nth-child(4) { animation-delay: 90ms; }
+.stagger-fast > *:nth-child(5) { animation-delay: 120ms; }
+.stagger-fast > *:nth-child(6) { animation-delay: 150ms; }
+
+/* --------------------------------------------------------------------------
+   4. SPLASH SCREEN
+   -------------------------------------------------------------------------- */
+
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0F0F13;
+  transition:
+    opacity    var(--dur-slow)   var(--ease-exit),
+    transform  var(--dur-slow)   var(--ease-exit),
+    visibility 0s linear var(--dur-slow);
+}
+
+#splash-screen.splash-exit {
+  opacity: 0;
+  transform: scale(1.04);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.splash-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  animation: fade-in var(--dur-slow) var(--ease-entrance) 100ms both;
+}
+
+.splash-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  background: linear-gradient(135deg, var(--color-indigo-500), var(--color-indigo-700));
+  border-radius: 20px;
+  position: relative;
+  animation: splash-mark-in 0.6s var(--ease-spring) 200ms both;
+}
+
+/* Pulse ring around splash mark */
+.splash-mark::after {
+  content: '';
+  position: absolute;
+  inset: -12px;
+  border: 2px solid rgba(108, 99, 255, 0.30);
+  border-radius: 32px;
+  animation: splash-pulse 2s var(--ease-standard) 800ms infinite;
+}
+
+.splash-tagline {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(240, 240, 248, 0.45);
+  animation: fade-in var(--dur-slow) var(--ease-entrance) 700ms both;
+}
+
+.splash-wordmark {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: rgba(240, 240, 248, 0.92);
+  animation: fade-in var(--dur-slow) var(--ease-entrance) 500ms both;
+}
+
+/* Loading bar under splash */
+.splash-loader {
+  width: 160px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+  animation: fade-in var(--dur-normal) var(--ease-entrance) 900ms both;
+}
+
+.splash-loader-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-indigo-400), var(--color-indigo-600));
+  border-radius: var(--radius-full);
+  animation: splash-loader-progress 1.6s var(--ease-standard) 900ms both;
+}
+
+@keyframes splash-loader-progress {
+  from { width: 0%; }
+  to   { width: 100%; }
+}
+
+/* --------------------------------------------------------------------------
+   5. HOVER LIFT
+   -------------------------------------------------------------------------- */
+
+.hover-lift {
+  transition:
+    transform  300ms var(--ease-standard),
+    box-shadow 300ms var(--ease-standard);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.hover-lift:active {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-card);
+  transition-duration: 80ms;
+}
+
+/* --------------------------------------------------------------------------
+   6. SECTION CONTENT COLLAPSE / EXPAND
+   -------------------------------------------------------------------------- */
+
+.section-content {
+  overflow: hidden;
+  transition:
+    max-height var(--dur-slow) var(--ease-standard),
+    opacity    var(--dur-normal) var(--ease-standard);
+}
+
+.section-content.is-collapsed {
+  max-height: 0 !important;
+  opacity: 0;
+}
+
+.section-content.is-expanded {
+  animation: section-expand var(--dur-normal) var(--ease-entrance) both;
+  opacity: 1;
+}
+
+/* Chevron rotation for collapsible sections */
+.section-chevron {
+  transition: transform var(--dur-fast) var(--ease-standard);
+  flex-shrink: 0;
+}
+
+.section-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+/* --------------------------------------------------------------------------
+   7. NUMBER UPDATED FLASH
+   -------------------------------------------------------------------------- */
+
+.number-updated {
+  animation: number-flash var(--dur-slow) var(--ease-standard) both;
+}
+
+/* --------------------------------------------------------------------------
+   8. SKELETON LOADING
+   -------------------------------------------------------------------------- */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-sunken) 25%,
+    var(--color-border-default) 50%,
+    var(--color-surface-sunken) 75%
+  );
+  background-size: 800px 100%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite;
+  border-radius: var(--radius-xs);
+}
+
+.skeleton-text {
+  height: 14px;
+  border-radius: var(--radius-full);
+}
+
+.skeleton-text--sm {
+  height: 11px;
+}
+
+.skeleton-text--lg {
+  height: 20px;
+}
+
+.skeleton-block {
+  height: 80px;
+  border-radius: var(--radius-md);
+}
+
+/* --------------------------------------------------------------------------
+   9. BADGE COUNT POP
+   -------------------------------------------------------------------------- */
+
+.badge-pop {
+  animation: count-badge var(--dur-slow) var(--ease-spring) both;
+}
+
+/* --------------------------------------------------------------------------
+   10. UTILITY ANIMATION CLASSES
+   -------------------------------------------------------------------------- */
+
+.animate-fade-in {
+  animation: fade-in var(--dur-normal) var(--ease-entrance) both;
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up var(--dur-normal) var(--ease-entrance) both;
+}
+
+.animate-fade-in-down {
+  animation: fade-in-down var(--dur-fast) var(--ease-entrance) both;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s var(--ease-standard) infinite;
+}
+
+.animate-price-reveal {
+  animation: price-reveal 0.7s var(--ease-spring) both;
+}
+
+/* --------------------------------------------------------------------------
+   11. REDUCED MOTION OVERRIDES
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  /* Cancel all animations */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  /* Keep splash screen visible (no animation to trigger exit) */
+  #splash-screen {
+    transition: none;
+  }
+
+  /* Disable stagger delays */
+  .stagger-children > *,
+  .stagger-fast > * {
+    animation: none !important;
+  }
+
+  /* Disable page transitions */
+  .page-enter,
+  .page-exit {
+    animation: none !important;
+  }
+
+  /* Disable hover lift movement */
+  .hover-lift:hover {
+    transform: none;
+  }
+
+  /* Disable section expand animation */
+  .section-content.is-expanded {
+    animation: none;
+  }
+}

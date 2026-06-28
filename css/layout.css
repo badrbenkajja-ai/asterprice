@@ -1,0 +1,1086 @@
+/* ==========================================================================
+   AsterPrice — layout.css
+   3-column app shell: sidebar + main content + summary panel
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. ACCESSIBILITY — SKIP LINK
+   -------------------------------------------------------------------------- */
+
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: var(--space-4);
+  z-index: var(--z-toast);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-indigo-500);
+  color: var(--color-text-inverse);
+  font-family: var(--font-text);
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius-sm);
+  transition: top var(--dur-fast) var(--ease-entrance);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: var(--space-4);
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   2. APP SHELL — CSS GRID ROOT
+   -------------------------------------------------------------------------- */
+
+#app-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  grid-template-rows: 100vh;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  transition: grid-template-columns var(--dur-slow) var(--ease-standard);
+}
+
+/* Panel open: show the 304px summary panel column */
+#app-shell.panel-open {
+  grid-template-columns: 240px 1fr 304px;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVIGATION SIDEBAR
+   -------------------------------------------------------------------------- */
+
+#nav-sidebar {
+  grid-row: 1;
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  width: 240px;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border-right: 1px solid var(--color-border-default);
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: var(--z-sticky);
+  flex-shrink: 0;
+  transition: transform var(--dur-slow) var(--ease-entrance),
+              box-shadow var(--dur-slow) var(--ease-entrance);
+}
+
+/* Logo area */
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  min-height: 64px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.nav-logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--color-indigo-500), var(--color-indigo-700));
+  border-radius: var(--radius-sm);
+  flex-shrink: 0;
+}
+
+.nav-logo-text {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+  line-height: 1;
+}
+
+.nav-logo-sub {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+/* Section headers inside nav */
+.nav-section-label {
+  padding: var(--space-4) var(--space-5) var(--space-1);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+/* Nav list container */
+.nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 0 var(--space-3) var(--space-3);
+  flex: 1;
+}
+
+/* Individual nav item */
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard),
+              color var(--dur-fast) var(--ease-standard);
+  user-select: none;
+  position: relative;
+}
+
+.nav-item:hover {
+  background-color: var(--color-surface-sunken);
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.nav-item.active {
+  background-color: var(--color-indigo-50);
+  color: var(--color-indigo-600);
+}
+
+.nav-item.active .nav-icon {
+  color: var(--color-indigo-500);
+}
+
+/* Nav icon wrapper */
+.nav-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  color: var(--color-text-tertiary);
+  transition: color var(--dur-fast) var(--ease-standard);
+}
+
+.nav-item:hover .nav-icon {
+  color: var(--color-text-secondary);
+}
+
+/* Nav badge (count indicator) */
+.nav-badge {
+  margin-left: auto;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-indigo-100);
+  color: var(--color-indigo-700);
+  border-radius: var(--radius-full);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+/* Nav divider */
+.nav-divider {
+  height: 1px;
+  background: var(--color-border-default);
+  margin: var(--space-2) var(--space-3);
+  flex-shrink: 0;
+}
+
+/* Nav footer (bottom of sidebar) */
+.nav-footer {
+  padding: var(--space-3);
+  border-top: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+}
+
+/* Workspace switcher */
+.nav-workspace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.nav-workspace:hover {
+  background-color: var(--color-surface-sunken);
+}
+
+.nav-workspace-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(135deg, var(--color-coral-500), var(--color-coral-700));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  flex-shrink: 0;
+}
+
+.nav-workspace-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. MAIN CONTENT AREA
+   -------------------------------------------------------------------------- */
+
+#main-content {
+  grid-column: 2;
+  grid-row: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   5. TOP BAR
+   -------------------------------------------------------------------------- */
+
+#top-bar {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-sticky);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 56px;
+  min-height: 56px;
+  padding: 0 var(--space-8);
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border-default);
+  gap: var(--space-4);
+  flex-shrink: 0;
+}
+
+.top-bar-left {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+  flex: 1;
+}
+
+.top-bar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-shrink: 0;
+}
+
+.top-bar-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.top-bar-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  min-width: 0;
+}
+
+.top-bar-breadcrumb-sep {
+  color: var(--color-text-tertiary);
+  flex-shrink: 0;
+}
+
+.top-bar-breadcrumb-current {
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Hamburger (mobile only) */
+.top-bar-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-secondary);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--dur-fast) var(--ease-standard);
+}
+
+.top-bar-menu-btn:hover {
+  background-color: var(--color-surface-sunken);
+}
+
+/* Autosave indicator in top-bar */
+#top-bar-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+#save-indicator {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--color-teal-600);
+  opacity: 0;
+  transition: opacity var(--dur-normal) var(--ease-standard);
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   6. PAGE CONTAINER (scrollable content area)
+   -------------------------------------------------------------------------- */
+
+#page-container {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: var(--space-8);
+  min-width: 0;
+}
+
+/* Max width constraint for readability */
+.page-inner {
+  max-width: 960px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-inner--wide {
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.page-inner--narrow {
+  max-width: 680px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   7. SUMMARY PANEL (right column)
+   -------------------------------------------------------------------------- */
+
+#summary-panel {
+  grid-column: 3;
+  grid-row: 1;
+  width: 304px;
+  height: 100vh;
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+  border-left: 1px solid var(--color-border-default);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+  transition: transform var(--dur-slow) var(--ease-entrance);
+}
+
+/* Hidden when panel-open is not set */
+#app-shell:not(.panel-open) #summary-panel {
+  display: none;
+}
+
+.summary-header {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+}
+
+.summary-header-title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.summary-header-product {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin-top: var(--space-1);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.summary-body {
+  flex: 1;
+  padding: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  overflow-y: auto;
+}
+
+/* Divider inside summary panel */
+.summary-divider {
+  height: 1px;
+  background: var(--color-border-default);
+  margin: var(--space-1) 0;
+  flex-shrink: 0;
+}
+
+/* Metric grid */
+.summary-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.summary-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.summary-metric-label {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  color: var(--color-text-tertiary);
+  text-transform: uppercase;
+}
+
+.summary-metric-value {
+  font-size: 16px;
+  font-weight: 600;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+}
+
+.summary-metric-value--positive {
+  color: var(--color-teal-600);
+}
+
+.summary-metric-value--negative {
+  color: var(--color-red-500);
+}
+
+/* Suggested price input widget */
+.summary-price-input {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--color-indigo-50);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-indigo-100);
+}
+
+.summary-price-input-label {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-indigo-600);
+}
+
+.summary-price-input-value {
+  font-size: 28px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--color-indigo-700);
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.summary-price-input-sub {
+  font-size: 12px;
+  color: var(--color-indigo-500);
+}
+
+/* Margin ring section */
+.summary-ring-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5) 0 var(--space-4);
+}
+
+.margin-ring-wrap {
+  position: relative;
+  width: 148px;
+  height: 148px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.margin-ring-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.margin-ring-track {
+  fill: none;
+  stroke: var(--color-surface-sunken);
+  stroke-width: 8;
+}
+
+.margin-ring-fill {
+  fill: none;
+  stroke-width: 8;
+  stroke-linecap: round;
+  transition: stroke-dashoffset var(--dur-slower) var(--ease-standard),
+              stroke var(--dur-normal) var(--ease-standard);
+}
+
+.margin-ring-fill--good    { stroke: var(--color-teal-500); }
+.margin-ring-fill--ok      { stroke: var(--color-amber-500); }
+.margin-ring-fill--low     { stroke: var(--color-coral-500); }
+.margin-ring-fill--bad     { stroke: var(--color-red-500); }
+
+.margin-ring-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.margin-ring-pct {
+  font-size: 26px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.margin-ring-sub {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+/* Summary action area */
+.summary-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+}
+
+/* ── Premium Summary Panel Styles ── */
+
+/* Panel header */
+.sp-header {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+}
+
+.sp-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+  margin-bottom: var(--space-1);
+}
+
+.sp-product-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.3;
+}
+
+/* Hero price area */
+.sp-price-hero {
+  padding: var(--space-5) var(--space-5) var(--space-4);
+  background: linear-gradient(135deg, var(--color-indigo-50) 0%, rgba(108,99,255,0.04) 100%);
+  border-bottom: 1px solid var(--color-indigo-100);
+  flex-shrink: 0;
+}
+
+.sp-price-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-indigo-500);
+  margin-bottom: var(--space-2);
+}
+
+.sp-price-input-wrap {
+  position: relative;
+}
+
+.sp-price-input {
+  width: 100%;
+  font-size: 32px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  color: var(--color-indigo-700);
+  letter-spacing: -0.03em;
+  line-height: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  caret-color: var(--color-indigo-500);
+}
+
+.sp-price-input:focus {
+  color: var(--color-indigo-600);
+}
+
+.sp-price-etsy {
+  font-size: 12px;
+  color: var(--color-text-tertiary);
+  margin-top: var(--space-2);
+}
+
+.sp-price-etsy span {
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+/* Ring section */
+.sp-ring-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-5) 0 var(--space-4);
+}
+
+/* Metric grid — 2 columns */
+.sp-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: var(--color-border-default);
+  border-top: 1px solid var(--color-border-default);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.sp-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: var(--space-4) var(--space-5);
+  background: var(--color-surface);
+}
+
+/* Full-width metric (spans both columns) */
+.sp-metric--full {
+  grid-column: 1 / -1;
+}
+
+.sp-metric-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--color-text-tertiary);
+}
+
+.sp-metric-value {
+  font-size: 18px;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  color: var(--color-text-primary);
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.sp-metric-value--profit { color: var(--color-teal-600); }
+.sp-metric-value--warn   { color: var(--color-amber-600); }
+.sp-metric-value--cost   { color: var(--color-text-secondary); }
+
+/* Autosave label */
+.sp-autosave {
+  text-align: center;
+  padding: var(--space-3) var(--space-5);
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Premium action buttons in panel */
+.sp-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4) var(--space-5);
+  border-top: 1px solid var(--color-border-default);
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   8. NAV BACKDROP (mobile overlay)
+   -------------------------------------------------------------------------- */
+
+/* Always in the DOM; pointer-events off when nav is closed */
+.nav-backdrop {
+  display: block;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: calc(var(--z-modal) - 1);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--dur-slow) var(--ease-standard);
+  backdrop-filter: blur(2px);
+  -webkit-backdrop-filter: blur(2px);
+}
+
+body.nav-open .nav-backdrop {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8b. MOBILE SUMMARY PANEL HANDLE
+   -------------------------------------------------------------------------- */
+
+.summary-mobile-handle {
+  display: none; /* shown only on mobile via @media */
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border-default);
+  cursor: pointer;
+  gap: var(--space-3);
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.summary-mobile-pill {
+  width: 36px;
+  height: 4px;
+  background: var(--color-border-strong);
+  border-radius: var(--radius-full);
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.summary-mobile-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: 1;
+}
+
+/* --------------------------------------------------------------------------
+   9. RESPONSIVE — TABLET (768px – 1024px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1024px) {
+
+  /* Collapse to single column — sidebar is off-canvas */
+  #app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  #app-shell.panel-open {
+    grid-template-columns: 1fr;
+  }
+
+  /* Sidebar: fixed off-canvas drawer, slides in from left */
+  #nav-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: var(--z-modal);
+    transform: translateX(-100%);
+    box-shadow: none;
+    transition: transform var(--dur-slow) var(--ease-entrance),
+                box-shadow var(--dur-slow) var(--ease-entrance);
+  }
+
+  body.nav-open #nav-sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-raised);
+  }
+
+  /* Main content stretches to full width */
+  #main-content {
+    grid-column: 1;
+  }
+
+  /* Show hamburger */
+  .top-bar-menu-btn {
+    display: flex;
+  }
+
+  /* Reduce top-bar padding */
+  #top-bar {
+    padding: 0 var(--space-5);
+  }
+
+  /* Summary panel: slides in from right as a sidebar overlay */
+  #summary-panel {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: 304px;
+    height: 100vh;
+    z-index: calc(var(--z-modal) - 10);
+    transform: translateX(100%);
+    transition: transform var(--dur-slow) var(--ease-entrance);
+    box-shadow: var(--shadow-raised);
+  }
+
+  #app-shell.panel-open #summary-panel {
+    display: flex;
+    transform: translateX(0);
+  }
+
+  /* Add breathing room so content isn't hidden behind summary overlay */
+  #app-shell.panel-open #page-container {
+    /* no extra padding needed — summary is an overlay, not in-flow */
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. RESPONSIVE — MOBILE (≤ 767px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 767px) {
+
+  /* ── Shell ── */
+  #app-shell {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  /* ── Top bar ── */
+  #top-bar {
+    height: 52px;
+    min-height: 52px;
+    padding: 0 var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: var(--z-sticky);
+  }
+
+  .top-bar-breadcrumb {
+    display: none;
+  }
+
+  /* ── Main content ── */
+  #main-content {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  /* ── Page container ── */
+  #page-container {
+    padding: var(--space-4);
+    overflow: visible;
+    height: auto;
+  }
+
+  /* When summary panel is visible, leave room at bottom for the handle */
+  #app-shell.panel-open #page-container {
+    padding-bottom: 80px;
+  }
+
+  /* ── Visibility utilities ── */
+  .mobile-only  { display: flex !important; }
+  .desktop-only { display: none  !important; }
+
+  /* ── Summary panel — bottom sheet on mobile ── */
+  #summary-panel {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    top: auto;
+    width: 100%;
+    max-height: 85dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-left: none;
+    border-top: 1px solid var(--color-border-default);
+    transform: translateY(calc(100% - 64px)); /* peek: only handle visible */
+    transition: transform var(--dur-slow) var(--ease-entrance);
+    z-index: var(--z-modal);
+    box-shadow: 0 -8px 32px rgba(0,0,0,0.12), 0 -2px 8px rgba(0,0,0,0.06);
+    overflow: hidden;
+  }
+
+  /* Panel is hidden when not on a product page */
+  #app-shell:not(.panel-open) #summary-panel {
+    display: none;
+  }
+
+  /* Show the handle when panel is active */
+  #app-shell.panel-open #summary-panel {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Fully expanded state */
+  #app-shell.panel-open.summary-expanded #summary-panel {
+    transform: translateY(0);
+    overflow-y: auto;
+  }
+
+  /* Show the drag handle on mobile */
+  .summary-mobile-handle {
+    display: flex;
+    position: relative;
+    padding-top: var(--space-5);
+    order: -1; /* handle at top of the panel */
+  }
+
+  /* Price + margin quick-peek in handle */
+  .summary-mobile-preview {
+    justify-content: flex-start;
+  }
+
+  /* Hide full panel content when not expanded (show only handle) */
+  #app-shell.panel-open:not(.summary-expanded) #summary-panel-content {
+    display: none;
+  }
+
+  /* ── Summary panel content tweaks on mobile ── */
+  .sp-price-input {
+    font-size: 24px;
+  }
+
+  .sp-ring-section {
+    padding: var(--space-3) 0;
+  }
+
+  .margin-ring-wrap {
+    width: 112px;
+    height: 112px;
+  }
+
+  .margin-ring-pct {
+    font-size: 20px;
+  }
+
+  /* ── Nav sidebar ── */
+  #nav-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100dvh;
+    z-index: var(--z-modal);
+    transform: translateX(-100%);
+    transition: transform var(--dur-slow) var(--ease-entrance),
+                box-shadow var(--dur-slow) var(--ease-entrance);
+  }
+
+  body.nav-open #nav-sidebar {
+    transform: translateX(0);
+    box-shadow: var(--shadow-raised);
+  }
+
+  .top-bar-menu-btn {
+    display: flex;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. UTILITY LAYOUT HELPERS
+   -------------------------------------------------------------------------- */
+
+/* Mobile visibility toggles (default) */
+.mobile-only {
+  display: none;
+}
+
+.desktop-only {
+  display: flex;
+}
+
+/* Generic stack helpers */
+.stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.stack-4  { gap: var(--space-4); }
+.stack-6  { gap: var(--space-6); }
+.stack-8  { gap: var(--space-8); }
+
+.row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+
+.row-4  { gap: var(--space-4); }
+.row-6  { gap: var(--space-6); }
+
+.flex-1 { flex: 1; }
+.min-w-0 { min-width: 0; }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

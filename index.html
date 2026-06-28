@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-craft="">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AsterPrice — Premium pricing studio for handmade business owners">
+  <title>AsterPrice by AsterLabs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/modules.css">
+  <link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="icon-sprite" aria-hidden="true" style="display:none;position:absolute;width:0;height:0;overflow:hidden;"></div>
+
+  <!-- Splash -->
+  <div id="splash-screen" role="presentation" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-mark" id="splash-mark">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" width="64" height="64">
+          <line x1="32" y1="4" x2="32" y2="60" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="4" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="9.37" y1="9.37" x2="54.63" y2="54.63" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+          <line x1="54.63" y1="9.37" x2="9.37" y2="54.63" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p class="splash-tagline" id="splash-tagline">Price your work. Own your worth.</p>
+    </div>
+  </div>
+
+  <!-- Onboarding -->
+  <div id="onboarding-overlay" role="dialog" aria-modal="true" aria-label="Welcome to AsterPrice" hidden>
+    <div id="onboarding-content"></div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" hidden>
+
+    <nav id="nav-sidebar" role="navigation" aria-label="Main navigation">
+      <div id="nav-header">
+        <a href="#/" class="nav-logo" aria-label="AsterPrice Home">
+          <span class="nav-logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" width="20" height="20">
+              <line x1="12" y1="2" x2="12" y2="22" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="4.93" y1="4.93" x2="19.07" y2="19.07" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+              <line x1="19.07" y1="4.93" x2="4.93" y2="19.07" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="nav-logo-text">AsterPrice</span>
+        </a>
+        <button id="theme-toggle" class="btn btn--ghost btn--icon" aria-label="Toggle theme" title="Toggle dark mode">
+          <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <div id="nav-product-switcher" class="nav-product-switcher" hidden>
+        <button class="nav-product-btn" id="nav-product-btn">
+          <span class="nav-product-name" id="nav-product-name">Select a product</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="12" height="12"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+      </div>
+
+      <div id="nav-primary">
+        <a href="#/" class="nav-item" data-route="home" aria-label="Home dashboard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          <span>Home</span>
+        </a>
+        <a href="#/products" class="nav-item" data-route="products" aria-label="Products">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span>Products</span>
+        </a>
+        <a href="#/library" class="nav-item" data-route="library" aria-label="Material library">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+          <span>Library</span>
+        </a>
+        <a href="#/insights" class="nav-item" data-route="insights" aria-label="Insights">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          <span>Insights</span>
+        </a>
+        <a href="#/simulator" class="nav-item" data-route="simulator" aria-label="Pricing simulator">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          <span>Simulator</span>
+        </a>
+        <a href="#/templates" class="nav-item" data-route="templates" aria-label="Templates">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+          <span>Templates</span>
+        </a>
+      </div>
+
+      <div id="nav-secondary">
+        <div class="nav-divider"></div>
+        <a href="#/settings" class="nav-item" data-route="settings" aria-label="Settings">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="18" height="18"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <div id="nav-backdrop" class="nav-backdrop" aria-hidden="true"></div>
+
+    <main id="main-content" role="main">
+      <header id="top-bar" role="banner">
+        <div id="top-bar-left">
+          <button id="mobile-menu-btn" class="btn btn--ghost btn--icon mobile-only" aria-label="Open navigation">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="20" height="20"><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div id="top-bar-title"></div>
+        </div>
+        <div id="top-bar-actions">
+          <span id="save-indicator" aria-live="polite" aria-atomic="true"></span>
+        </div>
+      </header>
+      <div id="page-container" tabindex="-1"></div>
+    </main>
+
+    <aside id="summary-panel" role="complementary" aria-label="Live pricing summary" hidden>
+      <div id="summary-panel-content">
+
+        <!-- Panel header: product identity -->
+        <div class="sp-header">
+          <p class="sp-eyebrow">Live Pricing</p>
+          <p class="sp-product-name" id="summary-product-name">—</p>
+        </div>
+
+        <!-- Hero: editable recommended price -->
+        <div class="sp-price-hero">
+          <p class="sp-price-label">Recommended Price</p>
+          <div class="sp-price-input-wrap">
+            <input type="text" class="sp-price-input" id="summary-price" value="$0.00" aria-label="Your selling price">
+          </div>
+          <p class="sp-price-etsy">Marketplace price: <span id="summary-etsy-price">—</span></p>
+        </div>
+
+        <!-- Margin ring -->
+        <div class="sp-ring-section">
+          <div class="margin-ring-wrap">
+            <svg class="margin-ring-svg" viewBox="0 0 80 80" aria-hidden="true">
+              <circle class="margin-ring-track" cx="40" cy="40" r="34" fill="none" stroke-width="6"/>
+              <circle class="margin-ring-fill" id="summary-ring-fill" cx="40" cy="40" r="34" fill="none" stroke-width="6"
+                stroke-dasharray="213.63" stroke-dashoffset="213.63" stroke-linecap="round"
+                transform="rotate(-90 40 40)"/>
+            </svg>
+            <div class="margin-ring-center">
+              <span class="margin-ring-pct" id="summary-margin-pct">0%</span>
+              <span class="margin-ring-sub">Margin</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4-metric grid -->
+        <div class="sp-metrics">
+          <div class="sp-metric">
+            <span class="sp-metric-label">Production Cost</span>
+            <span class="sp-metric-value sp-metric-value--cost" id="summary-cost">$0.00</span>
+          </div>
+          <div class="sp-metric">
+            <span class="sp-metric-label">Net Profit</span>
+            <span class="sp-metric-value sp-metric-value--profit" id="summary-profit">$0.00</span>
+          </div>
+          <div class="sp-metric sp-metric--full">
+            <span class="sp-metric-label">Effective Rate / Hour</span>
+            <span class="sp-metric-value" id="summary-hourly">—</span>
+          </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="sp-actions">
+          <button class="btn btn--primary btn--full" id="summary-simulator-btn">Run Simulator</button>
+          <button class="btn btn--ghost btn--full" id="summary-breakdown-btn">View Breakdown</button>
+        </div>
+
+        <p class="sp-autosave text-caption text-tertiary" id="summary-autosave" aria-live="polite">All changes saved</p>
+      </div>
+
+      <div class="summary-mobile-handle" id="summary-mobile-handle" role="button" tabindex="0" aria-label="Toggle pricing summary">
+        <div class="summary-mobile-pill"></div>
+        <div class="summary-mobile-preview">
+          <span class="text-label-sm text-secondary">Your Price</span>
+          <span class="text-price-sm" id="summary-mobile-price">$0.00</span>
+          <span class="text-label-sm" id="summary-mobile-margin">0%</span>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal -->
+  <div id="modal-layer" aria-hidden="true" hidden>
+    <div id="modal-backdrop" class="modal-backdrop"></div>
+    <div id="modal-dialog" class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div id="modal-inner"></div>
+    </div>
+  </div>
+
+  <!-- Toasts -->
+  <div id="toast-container" role="status" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Command Palette -->
+  <div id="command-palette" role="dialog" aria-label="Command palette" aria-modal="true" hidden>
+    <div class="cp-backdrop" id="cp-backdrop"></div>
+    <div class="cp-dialog">
+      <div class="cp-search-wrap">
+        <svg class="cp-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" id="cp-input" class="cp-input" placeholder="Search products, actions…" autocomplete="off" spellcheck="false" aria-label="Command palette search" aria-controls="cp-results" aria-autocomplete="list" role="combobox" aria-expanded="true">
+        <kbd class="cp-esc-hint">ESC</kbd>
+      </div>
+      <div id="cp-results" class="cp-results" role="listbox" aria-label="Search results"></div>
+      <div class="cp-footer text-caption text-tertiary">
+        <span><kbd>↑↓</kbd> navigate</span>
+        <span><kbd>↵</kbd> select</span>
+        <span><kbd>ESC</kbd> close</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/eventbus.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/utils/format.js"></script>
+  <script src="js/utils/icons.js"></script>
+  <script src="js/utils/charts.js"></script>
+  <script src="js/utils/tooltip.js"></script>
+  <script src="js/utils/shortcuts.js"></script>
+  <script src="js/utils/commandpalette.js"></script>
+  <script src="js/modules/onboarding.js"></script>
+  <script src="js/modules/dashboard.js"></script>
+  <script src="js/modules/materials.js"></script>
+  <script src="js/modules/labor.js"></script>
+  <script src="js/modules/packaging.js"></script>
+  <script src="js/modules/overhead.js"></script>
+  <script src="js/modules/fees.js"></script>
+  <script src="js/modules/pricing.js"></script>
+  <script src="js/modules/breakdown.js"></script>
+  <script src="js/modules/product.js"></script>
+  <script src="js/modules/library.js"></script>
+  <script src="js/modules/insights.js"></script>
+  <script src="js/modules/simulator.js"></script>
+  <script src="js/modules/templates.js"></script>
+  <script src="js/modules/export.js"></script>
+  <script src="js/modules/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

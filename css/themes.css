@@ -1,0 +1,837 @@
+/* ==========================================================================
+   AsterPrice — themes.css
+   Dark mode visual overrides and print styles
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   DARK MODE OVERRIDES
+   Note: CSS custom properties in base.css already handle color token swaps
+   for [data-theme="dark"]. The rules below handle visual details that
+   cannot be expressed purely through token substitution — shadow
+   compensation, border reinforcement, and component-specific adjustments.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL CARD BORDERS
+   (Shadows are near-invisible on dark backgrounds, so we compensate
+    with visible 1px borders on every card-like surface)
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .card,
+[data-theme="dark"] .card--insight,
+[data-theme="dark"] .product-card,
+[data-theme="dark"] .material-card,
+[data-theme="dark"] .price-card,
+[data-theme="dark"] .snapshot-metric,
+[data-theme="dark"] .live-cost-card,
+[data-theme="dark"] .reveal-card {
+  border-color: var(--color-border-strong);
+  /* Boost card border opacity so they are always perceivable */
+  box-shadow: none;
+}
+
+/* Keep a subtle raised look for cards that stack over backgrounds */
+[data-theme="dark"] .card,
+[data-theme="dark"] .product-card {
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
+              0 0 0 1px var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   2. MODAL
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .modal-dialog {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 8px 16px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .modal-backdrop {
+  background: rgba(0, 0, 0, 0.70);
+}
+
+[data-theme="dark"] .modal-header {
+  border-bottom-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .modal-footer {
+  border-top-color: var(--color-border-strong);
+  background: var(--color-surface-sunken);
+}
+
+/* --------------------------------------------------------------------------
+   3. INTERACTIVE / SELECTABLE CARD
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .card--interactive {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .card--interactive:hover {
+  border-color: var(--color-indigo-400);
+  box-shadow:
+    0 0 0 1px var(--color-indigo-400),
+    0 4px 16px rgba(108, 99, 255, 0.15);
+  background: var(--color-surface-raised);
+}
+
+[data-theme="dark"] .card--interactive.selected {
+  border-color: var(--color-indigo-400);
+  background: rgba(108, 99, 255, 0.10);
+  box-shadow:
+    0 0 0 1px var(--color-indigo-400),
+    0 0 0 3px rgba(108, 99, 255, 0.20);
+}
+
+/* --------------------------------------------------------------------------
+   4. INSIGHT CARD
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .card--insight {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .card--insight-value {
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   5. NAVIGATION ACTIVE STATE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .nav-item.active {
+  background: rgba(108, 99, 255, 0.15);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .nav-item.active .nav-icon {
+  color: var(--color-indigo-400);
+}
+
+[data-theme="dark"] #nav-sidebar {
+  border-right-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .nav-divider {
+  background: var(--color-border-strong);
+}
+
+[data-theme="dark"] .nav-badge {
+  background: rgba(108, 99, 255, 0.20);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .nav-footer {
+  border-top-color: var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   6. TOP BAR
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] #top-bar {
+  border-bottom-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] #summary-panel {
+  border-left-color: var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   7. TOASTS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .toast {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    0 16px 40px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .toast--success {
+  border-left-color: var(--color-teal-500);
+  background: linear-gradient(
+    to right,
+    rgba(78, 205, 196, 0.08) 0%,
+    var(--color-surface-raised) 30%
+  );
+}
+
+[data-theme="dark"] .toast--error {
+  border-left-color: var(--color-red-500);
+  background: linear-gradient(
+    to right,
+    rgba(255, 71, 87, 0.08) 0%,
+    var(--color-surface-raised) 30%
+  );
+}
+
+[data-theme="dark"] .toast--warning {
+  border-left-color: var(--color-amber-500);
+  background: linear-gradient(
+    to right,
+    rgba(255, 217, 61, 0.06) 0%,
+    var(--color-surface-raised) 30%
+  );
+}
+
+[data-theme="dark"] .toast--info {
+  border-left-color: var(--color-indigo-400);
+  background: linear-gradient(
+    to right,
+    rgba(108, 99, 255, 0.08) 0%,
+    var(--color-surface-raised) 30%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   8. TABLE HOVER
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .data-table thead {
+  background: var(--color-surface-sunken);
+}
+
+[data-theme="dark"] .data-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .data-table tbody tr {
+  border-bottom-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .data-table-wrap {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+[data-theme="dark"] .data-table tr.subtotal-row {
+  background: var(--color-surface-sunken);
+}
+
+[data-theme="dark"] .data-table tr.subtotal-row td {
+  border-top-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .table-add-row:hover {
+  background: rgba(108, 99, 255, 0.08);
+  color: var(--color-indigo-400);
+}
+
+/* --------------------------------------------------------------------------
+   9. BUTTON SHADOWS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .btn--primary {
+  background-color: var(--color-indigo-500);
+  border-color: var(--color-indigo-400);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.08) inset,
+    0 1px 3px rgba(108, 99, 255, 0.35);
+}
+
+[data-theme="dark"] .btn--primary:hover {
+  background-color: var(--color-indigo-400);
+  border-color: var(--color-indigo-300);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 2px 8px rgba(108, 99, 255, 0.45);
+}
+
+[data-theme="dark"] .btn--secondary {
+  background-color: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.05) inset,
+    0 1px 2px rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="dark"] .btn--secondary:hover {
+  background-color: var(--color-surface-sunken);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .btn--ghost {
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .btn--ghost:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .btn--destructive {
+  box-shadow: 0 1px 3px rgba(255, 71, 87, 0.35);
+}
+
+[data-theme="dark"] .btn--destructive:hover {
+  box-shadow: 0 2px 8px rgba(255, 71, 87, 0.45);
+}
+
+[data-theme="dark"] .btn--indigo-subtle {
+  background-color: rgba(108, 99, 255, 0.12);
+  border-color: rgba(108, 99, 255, 0.25);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .btn--indigo-subtle:hover {
+  background-color: rgba(108, 99, 255, 0.18);
+  border-color: rgba(108, 99, 255, 0.35);
+}
+
+/* --------------------------------------------------------------------------
+   10. COMMAND PALETTE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .cp-dialog {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    0 32px 64px rgba(0, 0, 0, 0.60),
+    0 8px 24px rgba(0, 0, 0, 0.40);
+}
+
+[data-theme="dark"] .cp-search-wrap {
+  border-bottom-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .cp-item:hover,
+[data-theme="dark"] .cp-item[aria-selected="true"],
+[data-theme="dark"] .cp-item.cp-selected {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .cp-item-icon {
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+}
+
+[data-theme="dark"] .cp-footer {
+  background: var(--color-surface-sunken);
+  border-top-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .cp-overlay {
+  background: rgba(0, 0, 0, 0.70);
+}
+
+[data-theme="dark"] .cp-input {
+  color: var(--color-text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   11. INPUTS IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .input,
+[data-theme="dark"] .select,
+[data-theme="dark"] .textarea {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .input:hover,
+[data-theme="dark"] .select:hover,
+[data-theme="dark"] .textarea:hover {
+  border-color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .input:focus,
+[data-theme="dark"] .select:focus,
+[data-theme="dark"] .textarea:focus {
+  border-color: var(--color-indigo-400);
+  background: var(--color-surface);
+}
+
+/* --------------------------------------------------------------------------
+   12. TAGS & PILLS IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .tag--indigo {
+  background: rgba(108, 99, 255, 0.15);
+  border-color: rgba(108, 99, 255, 0.30);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .tag--teal {
+  background: rgba(78, 205, 196, 0.12);
+  border-color: rgba(78, 205, 196, 0.25);
+  color: var(--color-teal-300);
+}
+
+[data-theme="dark"] .tag--coral {
+  background: rgba(255, 107, 107, 0.12);
+  border-color: rgba(255, 107, 107, 0.25);
+  color: var(--color-coral-300);
+}
+
+[data-theme="dark"] .tag--amber {
+  background: rgba(255, 217, 61, 0.10);
+  border-color: rgba(255, 217, 61, 0.20);
+  color: var(--color-amber-300);
+}
+
+[data-theme="dark"] .tag--red {
+  background: rgba(255, 71, 87, 0.12);
+  border-color: rgba(255, 71, 87, 0.25);
+  color: var(--color-red-300);
+}
+
+[data-theme="dark"] .health-pill--excellent {
+  background: rgba(78, 205, 196, 0.12);
+  border-color: rgba(78, 205, 196, 0.25);
+  color: var(--color-teal-300);
+}
+
+[data-theme="dark"] .health-pill--good {
+  background: rgba(108, 99, 255, 0.12);
+  border-color: rgba(108, 99, 255, 0.25);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .health-pill--caution {
+  background: rgba(255, 217, 61, 0.10);
+  border-color: rgba(255, 217, 61, 0.20);
+  color: var(--color-amber-300);
+}
+
+[data-theme="dark"] .health-pill--poor {
+  background: rgba(255, 107, 107, 0.12);
+  border-color: rgba(255, 107, 107, 0.25);
+  color: var(--color-coral-300);
+}
+
+[data-theme="dark"] .health-pill--critical {
+  background: rgba(255, 71, 87, 0.12);
+  border-color: rgba(255, 71, 87, 0.25);
+  color: var(--color-red-300);
+}
+
+/* --------------------------------------------------------------------------
+   13. PROGRESS BAR IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .progress-bar {
+  background: var(--color-surface-sunken);
+}
+
+/* --------------------------------------------------------------------------
+   14. POPOVER IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .popover {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    0 8px 24px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.30);
+}
+
+[data-theme="dark"] .popover-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+[data-theme="dark"] .popover-divider {
+  background: var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   15. SUMMARY PANEL IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .summary-price-input {
+  background: rgba(108, 99, 255, 0.10);
+  border-color: rgba(108, 99, 255, 0.25);
+}
+
+[data-theme="dark"] .summary-price-input-value {
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .summary-price-input-label {
+  color: var(--color-indigo-400);
+}
+
+[data-theme="dark"] .summary-price-input-sub {
+  color: rgba(158, 152, 242, 0.70);
+}
+
+/* --------------------------------------------------------------------------
+   16. SECTION INSIGHT IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .section-insight {
+  background: rgba(108, 99, 255, 0.10);
+  border-top-color: rgba(108, 99, 255, 0.20);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .section-insight-icon {
+  color: var(--color-indigo-400);
+}
+
+/* --------------------------------------------------------------------------
+   17. CRAFT CARD IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .craft-card {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .craft-card:hover {
+  border-color: var(--color-indigo-400);
+  background: rgba(108, 99, 255, 0.10);
+  box-shadow:
+    0 0 0 1px rgba(108, 99, 255, 0.30),
+    0 14px 36px rgba(108, 99, 255, 0.18),
+    0 4px 10px rgba(108, 99, 255, 0.12);
+}
+
+[data-theme="dark"] .craft-card--selected {
+  border-color: var(--color-indigo-400) !important;
+  background: rgba(108, 99, 255, 0.15) !important;
+  box-shadow:
+    0 0 0 1px var(--color-indigo-500),
+    0 0 0 4px rgba(108, 99, 255, 0.18),
+    0 10px 28px rgba(108, 99, 255, 0.22) !important;
+}
+
+[data-theme="dark"] .craft-card--selected .craft-card-name {
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .craft-grid--confirming .craft-card:not(.craft-card--selected) {
+  opacity: 0.25;
+}
+
+/* --------------------------------------------------------------------------
+   18. PRICE CARD IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .price-card--main {
+  border-color: var(--color-indigo-600);
+  background: rgba(108, 99, 255, 0.10);
+  box-shadow: 0 0 0 1px var(--color-indigo-600);
+}
+
+[data-theme="dark"] .price-card--main .price-card-value {
+  color: var(--color-indigo-300);
+}
+
+/* --------------------------------------------------------------------------
+   19. FILTER TABS IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .filter-tabs {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .filter-tab.active {
+  background: var(--color-surface-raised);
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .section-nav-strip {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .section-nav-item.active {
+  background: var(--color-surface-raised);
+  color: var(--color-indigo-300);
+  border-color: var(--color-border-strong);
+}
+
+/* --------------------------------------------------------------------------
+   20. KBD / SHORTCUT BADGE IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] kbd {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   21. SKELETON IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--color-surface-sunken) 25%,
+    var(--color-surface-raised) 50%,
+    var(--color-surface-sunken) 75%
+  );
+  background-size: 800px 100%;
+}
+
+/* --------------------------------------------------------------------------
+   22. SCROLLBAR IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--color-text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   23. DANGER ZONE IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .danger-zone {
+  background: rgba(255, 71, 87, 0.06);
+  border-color: rgba(255, 71, 87, 0.25);
+}
+
+[data-theme="dark"] .danger-zone-header {
+  background: rgba(255, 71, 87, 0.10);
+  border-bottom-color: rgba(255, 71, 87, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   24. TOGGLE IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .toggle-track {
+  background: var(--color-border-strong);
+}
+
+[data-theme="dark"] .toggle input:checked ~ .toggle-track {
+  background: var(--color-indigo-500);
+}
+
+/* --------------------------------------------------------------------------
+   25. REVEAL CARD IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .reveal-card-header {
+  background: linear-gradient(160deg, rgba(108, 99, 255, 0.12) 0%, var(--color-surface) 100%);
+}
+
+[data-theme="dark"] .reveal-price {
+  color: var(--color-indigo-300);
+}
+
+/* --------------------------------------------------------------------------
+   26. SIMULATOR PRICE DISPLAY IN DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .sim-price-display {
+  background: linear-gradient(160deg, rgba(108, 99, 255, 0.10) 0%, var(--color-surface) 100%);
+  border-color: rgba(108, 99, 255, 0.20);
+}
+
+[data-theme="dark"] .sim-price-display-value {
+  color: var(--color-indigo-300);
+}
+
+[data-theme="dark"] .sim-col-active {
+  background: rgba(108, 99, 255, 0.12) !important;
+  color: var(--color-indigo-300);
+}
+
+/* --------------------------------------------------------------------------
+   27. FORM UTILITY DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .input-label {
+  color: var(--color-text-secondary);
+}
+
+[data-theme="dark"] .input-helper {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .input-prefix,
+[data-theme="dark"] .input-suffix,
+[data-theme="dark"] .input-currency-symbol,
+[data-theme="dark"] .input-unit {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .radio-option {
+  border-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+  background: transparent;
+}
+
+[data-theme="dark"] .radio-option:hover {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-text-tertiary);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .radio-option--selected,
+[data-theme="dark"] .radio-option:has(input[type="radio"]:checked) {
+  border-color: var(--color-indigo-500);
+  background: rgba(108, 99, 255, 0.10);
+  color: var(--color-indigo-300);
+}
+
+/* --------------------------------------------------------------------------
+   28. BREAKDOWN TABLE DARK MODE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .bd-table tr.bd-total td {
+  color: var(--color-teal-300);
+  background: rgba(108, 99, 255, 0.08);
+  border-bottom-color: var(--color-indigo-500);
+}
+
+/* --------------------------------------------------------------------------
+   29. PRINT STYLES
+   -------------------------------------------------------------------------- */
+
+@media print {
+
+  /* Hide chrome elements */
+  #nav-sidebar,
+  #top-bar,
+  #summary-panel,
+  #toast-container,
+  .nav-backdrop,
+  .btn,
+  .skip-link,
+  .quick-actions,
+  .section-nav-strip,
+  .chip-list,
+  .filter-tabs,
+  .insights-tabs,
+  .modal-backdrop,
+  #modal-layer {
+    display: none !important;
+  }
+
+  /* Reset layout to single column */
+  #app-shell {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  #main-content {
+    display: block !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  #page-container {
+    overflow: visible !important;
+    padding: 0 !important;
+    height: auto !important;
+  }
+
+  /* Use white background and black text */
+  body {
+    background: #FFFFFF !important;
+    color: #000000 !important;
+    font-size: 11pt;
+    line-height: 1.4;
+  }
+
+  /* Remove shadows and simplify card borders */
+  .card,
+  .product-card,
+  .price-card,
+  .snapshot-metric,
+  .material-card {
+    box-shadow: none !important;
+    border: 1px solid #CCCCCC !important;
+    break-inside: avoid;
+    background: #FFFFFF !important;
+  }
+
+  /* Ensure data tables print cleanly */
+  .data-table-wrap,
+  .insights-table,
+  .platform-table,
+  .sim-comparison-table {
+    box-shadow: none !important;
+    border: 1px solid #CCCCCC !important;
+    overflow: visible !important;
+  }
+
+  .data-table thead,
+  .insights-table th {
+    background: #F5F5F5 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Make sure breakdown bars print */
+  .breakdown-seg {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Price typography */
+  .text-price-display,
+  .text-price-lg,
+  .text-price-md,
+  .reveal-price,
+  .price-card-value {
+    color: #000000 !important;
+  }
+
+  /* Page breaks */
+  .product-section,
+  .breakdown-bar-wrap,
+  .timeline-node {
+    break-inside: avoid;
+  }
+
+  .page-break-before {
+    break-before: page;
+  }
+
+  .page-break-after {
+    break-after: page;
+  }
+
+  /* Links — show URL after anchor text */
+  a[href]::after {
+    content: ' (' attr(href) ')';
+    font-size: 9pt;
+    color: #666666;
+  }
+
+  /* Don't show URL for internal nav links */
+  a[href^="#"]::after,
+  a[href^="javascript"]::after {
+    content: '';
+  }
+
+  /* Collapse all sections for printing */
+  .section-content.is-collapsed {
+    max-height: none !important;
+    opacity: 1 !important;
+    display: block !important;
+  }
+
+  /* Remove animations */
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
