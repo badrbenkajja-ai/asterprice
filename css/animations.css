@@ -421,17 +421,17 @@
 
 .hover-lift {
   transition:
-    transform  300ms var(--ease-standard),
-    box-shadow 300ms var(--ease-standard);
+    transform  220ms ease-out,
+    box-shadow 220ms ease-out;
 }
 
 .hover-lift:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10), 0 3px 8px rgba(0, 0, 0, 0.06);
 }
 
 .hover-lift:active {
-  transform: translateY(-1px);
+  transform: scale(0.99);
   box-shadow: var(--shadow-card);
   transition-duration: 80ms;
 }
@@ -459,7 +459,7 @@
 
 /* Chevron rotation for collapsible sections */
 .section-chevron {
-  transition: transform var(--dur-fast) var(--ease-standard);
+  transition: transform 200ms ease-out;
   flex-shrink: 0;
 }
 
@@ -550,39 +550,67 @@
    -------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
-  /* Cancel all animations */
+  /* Cancel all animations and transitions */
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 
-  /* Keep splash screen visible (no animation to trigger exit) */
+  /* Keep splash visible without transition */
   #splash-screen {
     transition: none;
   }
 
-  /* Disable stagger delays */
+  /* Kill stagger delays — show all immediately */
   .stagger-children > *,
   .stagger-fast > * {
     animation: none !important;
+    animation-delay: 0ms !important;
   }
 
-  /* Disable page transitions */
+  /* Kill page transitions */
   .page-enter,
   .page-exit {
     animation: none !important;
   }
 
-  /* Disable hover lift movement */
-  .hover-lift:hover {
-    transform: none;
+  /* Suppress all transform-based hover/press motion */
+  .hover-lift:hover,
+  .hover-lift:active,
+  .btn:hover,
+  .btn:active,
+  .card--interactive:hover,
+  .card--interactive:active,
+  .chip:hover,
+  .chip:active,
+  .radio-option:active,
+  .nav-item:active,
+  .product-card:hover,
+  .product-card:active,
+  .section-nav-item:active,
+  .nav-workspace:active,
+  .modal-close:active,
+  .toast-close:active {
+    transform: none !important;
+  }
+
+  /* Kill the nav accent bar animation */
+  .nav-item::before {
+    transition: none !important;
   }
 
   /* Disable section expand animation */
   .section-content.is-expanded {
     animation: none;
+  }
+
+  /* Skeleton: static instead of animated */
+  .skeleton {
+    animation: none !important;
+    opacity: 0.55;
   }
 }

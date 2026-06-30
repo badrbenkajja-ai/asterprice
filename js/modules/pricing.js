@@ -26,12 +26,14 @@ const PricingSection = {
 
       <!-- Inputs per method -->
       <div id="pg-margin-input" style="${g.method === 'margin' ? '' : 'display:none;'}">
-        <div class="input-group" style="max-width:320px;">
+        <div class="input-group">
           <label class="input-label" for="margin-target">Target margin</label>
-          <div class="input-wrap">
-            <input type="range" id="margin-slider" class="range-input" min="10" max="90" step="1" value="${g.targetMarginPct || 50}" style="flex:1;">
-            <input type="number" id="margin-target" class="input input--number" style="width:72px;height:40px;" min="1" max="99" value="${g.targetMarginPct || 50}">
-            <span class="input-suffix">%</span>
+          <div style="display:flex;align-items:center;gap:var(--space-3);">
+            <input type="range" id="margin-slider" class="slider" min="10" max="90" step="1" value="${g.targetMarginPct || 50}" style="flex:1;min-width:0;">
+            <div class="input-wrap" style="flex:0 0 auto;width:88px;">
+              <input type="number" id="margin-target" class="input input--number" style="height:40px;padding-right:28px;" min="1" max="99" value="${g.targetMarginPct || 50}">
+              <span class="input-suffix">%</span>
+            </div>
           </div>
           <span class="input-helper" id="margin-help">Margin = profit ÷ selling price</span>
         </div>
@@ -83,6 +85,15 @@ const PricingSection = {
         </div>
       </div>
 
+      <!-- How we calculated this -->
+      <div class="card" style="margin-top:12px;overflow:hidden;">
+        <button id="pg-calc-toggle" type="button" style="width:100%;display:flex;justify-content:space-between;align-items:center;padding:14px 20px;background:none;border:none;cursor:pointer;font-size:13px;font-weight:500;color:var(--color-text-secondary);">
+          <span>How we calculated this</span>
+          <svg class="section-chevron" id="pg-calc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" width="14" height="14"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div id="pg-calc-breakdown" style="display:none;padding:0 20px 16px;border-top:1px solid var(--color-border-default);"></div>
+      </div>
+
       <!-- Price rounding -->
       <div style="margin-top:24px;">
         <label class="input-label" style="margin-bottom:8px;display:block;">Price rounding</label>
@@ -130,6 +141,7 @@ const PricingSection = {
         const hint = document.getElementById('wholesale-price-hint');
         if (hint) hint.textContent = 'Wholesale: ' + sym + product.pricing.wholesalePrice.toFixed(2);
       }
+      PricingSection._updateCalcBreakdown(product, g, sym);
       Store.saveProduct(product);
       EventBus.emit(EventBus.EVENTS.CALCULATION_COMPLETE, product);
       EventBus.emit(EventBus.EVENTS.SUMMARY_UPDATE, product);
@@ -205,5 +217,69 @@ const PricingSection = {
     });
     const wsMult = document.getElementById('wholesale-mult');
     if (wsMult) wsMult.addEventListener('input', () => { g.wholesaleMultiplier = parseFloat(wsMult.value) || 0.5; save(); });
+
+    // "How we calculated this" toggle
+    const calcToggle = document.getElementById('pg-calc-toggle');
+    const calcBreakdown = document.getElementById('pg-calc-breakdown');
+    const calcChevron = document.getElementById('pg-calc-chevron');
+    if (calcToggle && calcBreakdown) {
+      calcToggle.addEventListener('click', () => {
+        const isOpen = calcBreakdown.style.display !== 'none';
+        calcBreakdown.style.display = isOpen ? 'none' : '';
+        if (calcChevron) calcChevron.classList.toggle('is-open', !isOpen);
+      });
+    }
+    PricingSection._updateCalcBreakdown(product, g, sym);
+  },
+
+  _updateCalcBreakdown(product, g, sym) {
+    const el = document.getElementById('pg-calc-breakdown');
+    if (!el) return;
+    const p = product.pricing || {};
+    const materials = p.materials || 0;
+    const labor = p.labor || 0;
+    const packaging = p.packaging || 0;
+    const overhead = p.overhead || 0;
+    const directCost = p.directCost || 0;
+    const totalFees = p.totalFees || 0;
+    const recommendedPrice = p.recommendedPrice || 0;
+    const netProfit = p.netProfit || 0;
+    const margin = p.margin || 0;
+
+    if (directCost === 0) {
+      el.innerHTML = `<p class="text-caption text-tertiary" style="margin:0;">Add materials, labor, or packaging to see the full calculation.</p>`;
+      return;
+    }
+
+    const row = (label, val, strong) => `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;">
+        <span class="text-caption${strong ? '' : ' text-secondary'}"${strong ? ' style="font-weight:600;"' : ''}>${label}</span>
+        <span class="text-caption${strong ? '' : ' text-secondary'}" style="font-variant-numeric:tabular-nums;${strong ? 'font-weight:600;' : ''}">${sym}${val.toFixed(2)}</span>
+      </div>`;
+    const divider = `<div style="border-top:1px solid var(--color-border-default);margin:6px 0;"></div>`;
+
+    let html = '';
+    if (materials > 0) html += row('Materials', materials);
+    if (labor > 0) html += row('Labor', labor);
+    if (packaging > 0) html += row('Packaging', packaging);
+    if (overhead > 0) html += row('Overhead', overhead);
+    html += divider;
+    html += row('Production Cost', directCost, true);
+    if (totalFees > 0) html += row('Marketplace Fees', totalFees);
+    html += divider;
+    const methodLabel = g.method === 'margin'
+      ? `Goal: ${g.targetMarginPct || 50}% margin after fees`
+      : g.method === 'profit'
+      ? `Goal: ${sym}${(g.targetProfitAmt || 0).toFixed(2)} profit per unit`
+      : `Goal: ${g.targetMarkupPct || 100}% markup on cost`;
+    html += row('Recommended Price', recommendedPrice, true);
+    html += divider;
+    html += `<div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;">
+      <span class="text-caption text-secondary">${methodLabel}</span>
+      <span class="text-caption text-secondary">${margin.toFixed(1)}% margin</span>
+    </div>`;
+    html += row('Net Profit per unit', netProfit, true);
+
+    el.innerHTML = html;
   }
 };

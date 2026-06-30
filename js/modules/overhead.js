@@ -198,6 +198,7 @@ const OverheadSection = {
         o.items = o.items || [];
         o.items.push({ name: '', monthlyCost: 0 });
         this._renderItems(o, sym, product);
+        this._updateResult(product, o, sym);
       };
       addItem.addEventListener('click', addRow);
       addItem.addEventListener('keydown', e => (e.key === 'Enter' || e.key === ' ') && addRow());
@@ -207,6 +208,7 @@ const OverheadSection = {
         o.items = o.items || [];
         o.items.push({ name: chip.dataset.ohAdd, monthlyCost: 0 });
         this._renderItems(o, sym, product);
+        this._updateResult(product, o, sym);
       });
     });
     const ohProductsDetail = document.getElementById('oh-products-detail');

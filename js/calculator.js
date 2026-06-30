@@ -3,12 +3,13 @@ const Calculator = (() => {
 
   function computeMaterialCost(product) {
     if (!product.materials || !product.materials.length) return 0;
+    const globalWaste = 1 + (product._wasteFactor || 0);
     return product.materials.reduce((sum, mat) => {
       let unitCost = mat.unitCost || 0;
       if (mat.totalPurchaseQty && mat.totalPurchaseCost && mat.totalPurchaseQty > 0) {
         unitCost = mat.totalPurchaseCost / mat.totalPurchaseQty;
       }
-      const waste = 1 + (mat.wasteFactor || 0);
+      const waste = mat.wasteFactor ? (1 + mat.wasteFactor) : globalWaste;
       const qty = mat.quantityUsed || 0;
       return sum + (unitCost * qty * waste);
     }, 0);

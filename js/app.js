@@ -146,6 +146,15 @@ const App = (() => {
       ProductPage.renderDetail(main, ctx.params.id);
     });
 
+    Router.register('/products/:id/:section', ctx => {
+      setActiveNav('products');
+      main.innerHTML = '';
+      main.classList.remove('page-enter');
+      void main.offsetWidth;
+      main.classList.add('page-enter');
+      ProductPage.renderDetail(main, ctx.params.id, ctx.params.section);
+    });
+
     Router.register('/library', () => {
       setActiveNav('library');
       ProductPage.hidePanel();
@@ -277,7 +286,7 @@ const App = (() => {
     const breakdownBtn = document.getElementById('summary-breakdown-btn');
     if (breakdownBtn) breakdownBtn.addEventListener('click', () => {
       const lastId = Store.get('settings.lastActiveProductId');
-      if (lastId) Router.navigate('/products/' + lastId);
+      if (lastId) Router.navigate('/products/' + lastId + '/breakdown');
     });
   }
 

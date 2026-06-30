@@ -31,7 +31,7 @@ const BreakdownSection = {
             <p style="opacity:0.75;font-size:12px;margin-top:6px;">${Format.marginLabel(margin)} — ${margin.toFixed(1)}% margin</p>
           </div>
           <div style="text-align:right;">
-            ${etsyListingPrice > 0 ? `<p style="opacity:0.8;font-size:12px;margin-bottom:4px;">Marketplace listing price</p><div class="text-price-sm" style="color:#fff;">${sym}${etsyListingPrice.toFixed(2)}</div>` : ''}
+            ${etsyListingPrice > 0 ? `<p style="opacity:0.8;font-size:12px;margin-bottom:4px;">Customer Pays</p><div class="text-price-sm" style="color:#fff;">${sym}${etsyListingPrice.toFixed(2)}</div>` : ''}
           </div>
         </div>
       </div>

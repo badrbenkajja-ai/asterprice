@@ -68,7 +68,7 @@ const SimulatorPage = (() => {
             <p class="text-caption text-tertiary">Break-even: <span class="text-data">${sym}${directCost.toFixed(2)}</span></p>
           </div>
         </div>
-        <input type="range" id="sim-slider" class="range-input" min="${directCost}" max="${maxPrice.toFixed(2)}" step="0.25" value="${_currentPrice.toFixed(2)}" style="width:100%;">
+        <input type="range" id="sim-slider" class="slider" min="${directCost}" max="${maxPrice.toFixed(2)}" step="0.25" value="${_currentPrice.toFixed(2)}" style="width:100%;">
         <div style="display:flex;justify-content:space-between;margin-top:var(--space-1);">
           <span class="text-caption text-tertiary">Break-even: ${sym}${directCost.toFixed(2)}</span>
           <span class="text-caption text-tertiary">Max: ${sym}${maxPrice.toFixed(2)}</span>
@@ -231,10 +231,9 @@ const SimulatorPage = (() => {
 
     tbody.innerHTML = scenarios.map(s => {
       const isCurrent = Math.abs(s.price - currentPrice) < 0.26;
-      const rowStyle = isCurrent ? 'background:var(--color-indigo-50);font-weight:600;' : '';
       const marginColor = Format.marginColor(s.margin);
-      return `<tr style="border-bottom:1px solid var(--color-border-default);${rowStyle}" data-sim-row="${s.price.toFixed(2)}">
-        <td style="padding:8px 0;">${isCurrent ? '→ ' : ''}${sym}${s.price.toFixed(2)}</td>
+      return `<tr class="${isCurrent ? 'sim-row-current' : ''}" style="border-bottom:1px solid var(--color-border-default);" data-sim-row="${s.price.toFixed(2)}">
+        <td style="padding:8px 0;">${isCurrent ? '<span class="sim-row-indicator">→</span> ' : ''}${sym}${s.price.toFixed(2)}</td>
         <td style="padding:8px 12px;text-align:right;color:${marginColor};">${s.margin.toFixed(0)}%</td>
         <td style="padding:8px 12px;text-align:right;color:${s.netProfit >= 0 ? 'var(--color-teal-600)' : 'var(--color-red-500)'};">${sym}${s.netProfit.toFixed(2)}</td>
         <td style="padding:8px 12px;text-align:right;color:${s.effectiveHourlyRate !== null && s.effectiveHourlyRate >= target ? 'var(--color-teal-600)' : 'var(--color-amber-600)'};">${s.effectiveHourlyRate !== null ? sym + s.effectiveHourlyRate.toFixed(2) : '—'}</td>

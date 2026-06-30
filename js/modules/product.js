@@ -121,7 +121,7 @@ const ProductPage = (() => {
   }
 
   // ─── Product Detail Page ────────────────────────────────────────────────────
-  function renderDetail(container, productId) {
+  function renderDetail(container, productId, initialSection) {
     // Clean up previous subscriptions
     if (_sectionCleanup) { _sectionCleanup(); _sectionCleanup = null; }
 
@@ -152,12 +152,15 @@ const ProductPage = (() => {
 
     Store.set('settings.lastActiveProductId', productId);
 
-    container.innerHTML = buildDetailShell(_product);
-
-    // Render first section (materials)
+    // Determine initial section — explicit param > URL hash > default
     const hash = window.location.hash;
     const sectionMatch = hash.match(/#\/products\/[^/]+\/([a-z]+)/);
-    const activeSection = sectionMatch ? sectionMatch[1] : 'materials';
+    const validSections = ['materials','labor','packaging','overhead','fees','pricing','breakdown'];
+    const activeSection = (initialSection && validSections.includes(initialSection))
+      ? initialSection
+      : (sectionMatch && validSections.includes(sectionMatch[1]) ? sectionMatch[1] : 'materials');
+
+    container.innerHTML = buildDetailShell(_product, activeSection);
     activateSection(activeSection);
 
     // Bind header interactions
@@ -194,9 +197,9 @@ const ProductPage = (() => {
     if (panel) panel.removeAttribute('hidden');
   }
 
-  function buildDetailShell(product) {
+  function buildDetailShell(product, activeSection = 'materials') {
     const navItems = SECTIONS.map(s =>
-      `<button class="section-nav-item ${s.id === 'materials' ? 'active' : ''}" data-section="${s.id}" type="button">
+      `<button class="section-nav-item ${s.id === activeSection ? 'active' : ''}" data-section="${s.id}" type="button">
         ${Icons.html(s.icon, 15)}
         <span>${s.label}</span>
       </button>`
@@ -376,6 +379,7 @@ const ProductPage = (() => {
     const priceInput = document.getElementById('summary-price');        // <input> in HTML
     const marginEl = document.getElementById('summary-margin-pct');
     const costEl = document.getElementById('summary-cost');
+    const feesEl = document.getElementById('summary-fees');
     const profitEl = document.getElementById('summary-profit');
     const hourlyEl = document.getElementById('summary-hourly');
     const etsyEl = document.getElementById('summary-etsy-price');
@@ -384,16 +388,34 @@ const ProductPage = (() => {
     const mobileMarginEl = document.getElementById('summary-mobile-margin');
     const autosaveEl = document.getElementById('summary-autosave');
 
+    const hasData = price > 0 || (pricing.directCost || 0) > 0;
+
     if (nameEl) nameEl.textContent = Format.truncate(product.name, 24);
-    if (priceInput && !priceInput._editing) priceInput.value = sym + price.toFixed(2);
+    if (priceInput && !priceInput._editing) priceInput.value = price > 0 ? sym + price.toFixed(2) : '—';
     if (marginEl) {
-      marginEl.textContent = margin.toFixed(1) + '%';
-      marginEl.style.color = Format.marginColor(margin);
+      if (price > 0) {
+        marginEl.textContent = margin.toFixed(1) + '%';
+        marginEl.style.color = Format.marginColor(margin);
+      } else {
+        marginEl.textContent = '—';
+        marginEl.style.color = '';
+      }
     }
-    if (costEl) costEl.textContent = sym + (pricing.directCost || 0).toFixed(2);
+    if (costEl) {
+      costEl.textContent = (pricing.directCost || 0) > 0 ? sym + (pricing.directCost || 0).toFixed(2) : '—';
+    }
+    if (feesEl) {
+      const fees = pricing.totalFees || 0;
+      feesEl.textContent = fees > 0 ? sym + fees.toFixed(2) : price > 0 ? sym + '0.00' : '—';
+    }
     if (profitEl) {
-      profitEl.textContent = sym + (pricing.netProfit || 0).toFixed(2);
-      profitEl.style.color = (pricing.netProfit || 0) >= 0 ? 'var(--color-teal-500)' : 'var(--color-red-500)';
+      if (price > 0) {
+        profitEl.textContent = sym + (pricing.netProfit || 0).toFixed(2);
+        profitEl.style.color = (pricing.netProfit || 0) >= 0 ? 'var(--color-teal-500)' : 'var(--color-red-500)';
+      } else {
+        profitEl.textContent = '—';
+        profitEl.style.color = '';
+      }
     }
     if (hourlyEl) {
       const rate = pricing.effectiveHourlyRate;
@@ -401,14 +423,21 @@ const ProductPage = (() => {
       if (rate !== null && rate !== undefined) {
         const target = Store.get('business.targetHourlyRate') || 18;
         hourlyEl.style.color = rate >= target ? 'var(--color-teal-500)' : 'var(--color-amber-500)';
+      } else {
+        hourlyEl.style.color = '';
       }
     }
     if (etsyEl) etsyEl.textContent = pricing.etsyListingPrice ? sym + pricing.etsyListingPrice.toFixed(2) : '—';
-    if (ringFill) Format.animateRing(ringFill, margin, 213.63);
-    if (mobilePriceEl) mobilePriceEl.textContent = sym + price.toFixed(2);
+    if (ringFill) Format.animateRing(ringFill, price > 0 ? margin : 0, 213.63);
+    if (mobilePriceEl) mobilePriceEl.textContent = price > 0 ? sym + price.toFixed(2) : '—';
     if (mobileMarginEl) {
-      mobileMarginEl.textContent = margin.toFixed(0) + '%';
-      mobileMarginEl.style.color = Format.marginColor(margin);
+      if (price > 0) {
+        mobileMarginEl.textContent = margin.toFixed(0) + '%';
+        mobileMarginEl.style.color = Format.marginColor(margin);
+      } else {
+        mobileMarginEl.textContent = '—';
+        mobileMarginEl.style.color = '';
+      }
     }
 
     // Contextual insight banners
@@ -417,7 +446,12 @@ const ProductPage = (() => {
     // Live price input override
     if (priceInput && !priceInput._bound) {
       priceInput._bound = true;
-      priceInput.addEventListener('focus', () => { priceInput._editing = true; priceInput.value = price.toFixed(2); });
+      priceInput.addEventListener('focus', () => {
+        priceInput._editing = true;
+        const current = parseFloat(priceInput.value.replace(/[^0-9.]/g, '')) || 0;
+        priceInput.value = current > 0 ? current.toFixed(2) : '';
+        priceInput.select();
+      });
       priceInput.addEventListener('blur', () => {
         priceInput._editing = false;
         const val = parseFloat(priceInput.value.replace(/[^0-9.]/g, ''));

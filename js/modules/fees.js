@@ -8,8 +8,7 @@ const FeesSection = {
     const cf = p.craftFair || { enabled: false, boothFee: 0, productsPerEvent: 10 };
     const custom = p.custom || [];
     const sym = Store.get('business.currencySymbol') || '$';
-    const price = (product.pricing && product.pricing.sellingPrice) || 0;
-    const fees = Calculator.computeFees(price, product);
+    const price = (product.pricing && (product.pricing.sellingPrice || product.pricing.recommendedPrice)) || 0;
 
     container.innerHTML = `
       <p class="text-body-sm text-secondary" style="margin-bottom:24px;">Configure where you sell and let AsterPrice factor the fees into your pricing.</p>
@@ -56,8 +55,9 @@ const FeesSection = {
               <span class="text-body-sm">Include Offsite Ads fee (15%)</span>
             </label>
           </div>
-          ${price > 0 ? `<div class="text-caption text-secondary" style="margin-top:12px;background:var(--color-surface-sunken);border-radius:var(--radius-sm);padding:8px 12px;">
-            At ${sym}${price.toFixed(2)}: total fees ~${sym}${(fees.etsy || 0).toFixed(2)}</div>` : ''}
+          <div id="etsy-fee-summary" style="margin-top:12px;">
+            ${price > 0 ? this._buildEtsyFeeSummary(price, etsy, sym) : `<p class="text-caption text-tertiary" style="margin:0;padding:4px 0;">Complete your costs and pricing goals to see fee estimates here.</p>`}
+          </div>
         </div>
       </div>
 
@@ -150,6 +150,13 @@ const FeesSection = {
       Store.saveProduct(product);
       EventBus.emit(EventBus.EVENTS.CALCULATION_COMPLETE, product);
       EventBus.emit(EventBus.EVENTS.SUMMARY_UPDATE, product);
+      const feeSum = document.getElementById('etsy-fee-summary');
+      if (feeSum && etsy.enabled) {
+        const updPrice = (product.pricing.sellingPrice || product.pricing.recommendedPrice) || 0;
+        feeSum.innerHTML = updPrice > 0
+          ? FeesSection._buildEtsyFeeSummary(updPrice, etsy, sym)
+          : '<p class="text-caption text-tertiary" style="margin:0;padding:4px 0;">Complete your costs and pricing goals to see fee estimates here.</p>';
+      }
     };
 
     // Etsy toggle
@@ -202,6 +209,32 @@ const FeesSection = {
     const taxIncl = document.getElementById('tax-inclusive');
     if (taxRate) taxRate.addEventListener('input', save);
     if (taxIncl) taxIncl.addEventListener('change', save);
+  },
+
+  _buildEtsyFeeSummary(price, e, sym) {
+    const listing = e.listingFee || 0;
+    const transaction = price * (e.transactionFee || 0);
+    const paymentPct = price * (e.paymentFee || 0);
+    const paymentFixed = e.paymentFixed || 0;
+    const offsite = e.offsiteAds ? price * e.offsiteAds : 0;
+    const total = listing + transaction + paymentPct + paymentFixed + offsite;
+    const row = (label, val) => val <= 0 ? '' : `
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:3px 0;">
+        <span class="text-caption text-secondary">${label}</span>
+        <span class="text-caption" style="font-variant-numeric:tabular-nums;">${sym}${val.toFixed(2)}</span>
+      </div>`;
+    return `<div style="background:var(--color-surface-sunken);border-radius:var(--radius-sm);padding:10px 14px;">
+      <p class="text-caption text-tertiary" style="margin:0 0 8px 0;">At ${sym}${price.toFixed(2)} selling price:</p>
+      ${row('Listing fee', listing)}
+      ${row('Transaction fee', transaction)}
+      ${paymentPct + paymentFixed > 0 ? row('Payment processing', paymentPct + paymentFixed) : ''}
+      ${offsite > 0 ? row('Offsite Ads (15%)', offsite) : ''}
+      <div style="border-top:1px solid var(--color-border-default);margin:7px 0 5px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <span class="text-caption" style="font-weight:600;">Total Etsy fees</span>
+        <span class="text-caption" style="font-weight:600;font-variant-numeric:tabular-nums;">${sym}${total.toFixed(2)}</span>
+      </div>
+    </div>`;
   },
 
   _bindCustomRows(custom, save) {

@@ -1,10 +1,12 @@
 const MaterialsSection = {
   _materials:   [],
   _wasteFactor: 0,
+  _product:     null,
 
   init(product, container) {
     this._materials   = JSON.parse(JSON.stringify(product.materials || []));
     this._wasteFactor = product._wasteFactor || 0;
+    this._product     = product;
     this.render(container, product);
   },
 
@@ -198,7 +200,7 @@ const MaterialsSection = {
     };
     this._materials.push(mat);
     const tbody = document.getElementById('materials-tbody');
-    this.renderRow(mat, this._materials.length - 1, tbody, {});
+    this.renderRow(mat, this._materials.length - 1, tbody, this._product);
     // Focus name field of new row
     const rows    = tbody.querySelectorAll('tr');
     const lastRow = rows[rows.length - 1];

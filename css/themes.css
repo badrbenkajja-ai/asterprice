@@ -5,16 +5,12 @@
 
 /* --------------------------------------------------------------------------
    DARK MODE OVERRIDES
-   Note: CSS custom properties in base.css already handle color token swaps
-   for [data-theme="dark"]. The rules below handle visual details that
-   cannot be expressed purely through token substitution — shadow
-   compensation, border reinforcement, and component-specific adjustments.
+   CSS custom properties in base.css handle token swaps for [data-theme="dark"].
+   Rules below handle visual details that can't be expressed through tokens alone.
    -------------------------------------------------------------------------- */
 
 /* --------------------------------------------------------------------------
-   1. GLOBAL CARD BORDERS
-   (Shadows are near-invisible on dark backgrounds, so we compensate
-    with visible 1px borders on every card-like surface)
+   1. GLOBAL SURFACE & CARD BORDERS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .card,
@@ -25,16 +21,13 @@
 [data-theme="dark"] .snapshot-metric,
 [data-theme="dark"] .live-cost-card,
 [data-theme="dark"] .reveal-card {
-  border-color: var(--color-border-strong);
-  /* Boost card border opacity so they are always perceivable */
-  box-shadow: none;
+  border-color: var(--color-border-default);
+  box-shadow: 0 0 0 1px var(--color-border-default),
+              0 1px 0 rgba(255, 255, 255, 0.03) inset;
 }
 
-/* Keep a subtle raised look for cards that stack over backgrounds */
-[data-theme="dark"] .card,
-[data-theme="dark"] .product-card {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset,
-              0 0 0 1px var(--color-border-strong);
+[data-theme="dark"] .card:hover {
+  border-color: var(--color-border-strong);
 }
 
 /* --------------------------------------------------------------------------
@@ -42,106 +35,153 @@
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .modal-dialog {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
   box-shadow:
     0 0 0 1px var(--color-border-strong),
-    0 24px 48px rgba(0, 0, 0, 0.55),
-    0 8px 16px rgba(0, 0, 0, 0.35);
+    0 24px 64px rgba(0, 0, 0, 0.65),
+    0 8px 24px rgba(0, 0, 0, 0.40);
 }
 
 [data-theme="dark"] .modal-backdrop {
-  background: rgba(0, 0, 0, 0.70);
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
 
 [data-theme="dark"] .modal-header {
-  border-bottom-color: var(--color-border-strong);
+  border-bottom-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .modal-title {
+  color: var(--color-text-primary);
 }
 
 [data-theme="dark"] .modal-footer {
-  border-top-color: var(--color-border-strong);
+  border-top-color: var(--color-border-default);
   background: var(--color-surface-sunken);
 }
 
+[data-theme="dark"] .modal-close {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .modal-close:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--color-text-secondary);
+}
+
 /* --------------------------------------------------------------------------
-   3. INTERACTIVE / SELECTABLE CARD
+   3. INTERACTIVE / SELECTABLE CARDS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .card--interactive {
   background: var(--color-surface);
   border-color: var(--color-border-default);
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
 }
 
 [data-theme="dark"] .card--interactive:hover {
-  border-color: var(--color-indigo-400);
-  box-shadow:
-    0 0 0 1px var(--color-indigo-400),
-    0 4px 16px rgba(108, 99, 255, 0.15);
+  border-color: var(--color-border-strong);
   background: var(--color-surface-raised);
+  box-shadow: 0 0 0 1px var(--color-border-strong);
 }
 
-[data-theme="dark"] .card--interactive.selected {
-  border-color: var(--color-indigo-400);
-  background: rgba(108, 99, 255, 0.10);
-  box-shadow:
-    0 0 0 1px var(--color-indigo-400),
-    0 0 0 3px rgba(108, 99, 255, 0.20);
+[data-theme="dark"] .card--interactive.card--selected,
+[data-theme="dark"] .card--interactive[aria-pressed="true"] {
+  border-color: var(--color-indigo-500);
+  background: var(--color-indigo-50);
+  box-shadow: 0 0 0 1px var(--color-indigo-500);
 }
 
 /* --------------------------------------------------------------------------
-   4. INSIGHT CARD
+   4. INSIGHT / FEATURE CARDS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .card--insight {
   background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border-default);
 }
 
 [data-theme="dark"] .card--insight-value {
   color: var(--color-text-primary);
 }
 
+[data-theme="dark"] .card--feature {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
 /* --------------------------------------------------------------------------
-   5. NAVIGATION ACTIVE STATE
+   5. NAVIGATION SIDEBAR
    -------------------------------------------------------------------------- */
 
+[data-theme="dark"] #nav-sidebar {
+  background: var(--color-surface);
+  border-right-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .nav-divider {
+  background: var(--color-border-default);
+}
+
+[data-theme="dark"] .nav-footer {
+  border-top-color: var(--color-border-default);
+  background: var(--color-surface);
+}
+
+/* Nav items */
+[data-theme="dark"] .nav-item {
+  color: var(--color-text-secondary);
+  transition: background 200ms ease-out, color 200ms ease-out;
+}
+
+[data-theme="dark"] .nav-item:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--color-text-primary);
+}
+
 [data-theme="dark"] .nav-item.active {
-  background: rgba(108, 99, 255, 0.15);
-  color: var(--color-indigo-300);
+  background: var(--color-indigo-50);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .nav-item.active::before {
+  background: var(--color-indigo-400);
+}
+
+/* Nav icons — quiet neutral, only active gets accent */
+[data-theme="dark"] .nav-icon {
+  color: var(--color-text-tertiary);
+  transition: color 200ms ease-out;
+}
+
+[data-theme="dark"] .nav-item:hover .nav-icon {
+  color: var(--color-text-secondary);
 }
 
 [data-theme="dark"] .nav-item.active .nav-icon {
   color: var(--color-indigo-400);
 }
 
-[data-theme="dark"] #nav-sidebar {
-  border-right-color: var(--color-border-strong);
-}
-
-[data-theme="dark"] .nav-divider {
-  background: var(--color-border-strong);
-}
-
+/* Nav badge */
 [data-theme="dark"] .nav-badge {
-  background: rgba(108, 99, 255, 0.20);
+  background: var(--color-indigo-100);
   color: var(--color-indigo-300);
 }
 
-[data-theme="dark"] .nav-footer {
-  border-top-color: var(--color-border-strong);
-}
-
 /* --------------------------------------------------------------------------
-   6. TOP BAR
+   6. TOP BAR & SUMMARY PANEL
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] #top-bar {
-  border-bottom-color: var(--color-border-strong);
   background: var(--color-surface);
+  border-bottom-color: var(--color-border-default);
 }
 
 [data-theme="dark"] #summary-panel {
-  border-left-color: var(--color-border-strong);
+  background: var(--color-surface);
+  border-left-color: var(--color-border-default);
 }
 
 /* --------------------------------------------------------------------------
@@ -153,16 +193,24 @@
   border-color: var(--color-border-strong);
   box-shadow:
     0 0 0 1px var(--color-border-strong),
-    0 16px 40px rgba(0, 0, 0, 0.55),
-    0 4px 12px rgba(0, 0, 0, 0.35);
+    0 16px 48px rgba(0, 0, 0, 0.60),
+    0 4px 12px rgba(0, 0, 0, 0.40);
+}
+
+[data-theme="dark"] .toast-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .toast-body {
+  color: var(--color-text-secondary);
 }
 
 [data-theme="dark"] .toast--success {
   border-left-color: var(--color-teal-500);
   background: linear-gradient(
     to right,
-    rgba(78, 205, 196, 0.08) 0%,
-    var(--color-surface-raised) 30%
+    rgba(20, 184, 166, 0.10) 0%,
+    var(--color-surface-raised) 35%
   );
 }
 
@@ -170,8 +218,8 @@
   border-left-color: var(--color-red-500);
   background: linear-gradient(
     to right,
-    rgba(255, 71, 87, 0.08) 0%,
-    var(--color-surface-raised) 30%
+    rgba(239, 68, 68, 0.10) 0%,
+    var(--color-surface-raised) 35%
   );
 }
 
@@ -179,39 +227,46 @@
   border-left-color: var(--color-amber-500);
   background: linear-gradient(
     to right,
-    rgba(255, 217, 61, 0.06) 0%,
-    var(--color-surface-raised) 30%
+    rgba(245, 158, 11, 0.08) 0%,
+    var(--color-surface-raised) 35%
   );
 }
 
 [data-theme="dark"] .toast--info {
-  border-left-color: var(--color-indigo-400);
+  border-left-color: var(--color-indigo-500);
   background: linear-gradient(
     to right,
-    rgba(108, 99, 255, 0.08) 0%,
-    var(--color-surface-raised) 30%
+    rgba(99, 102, 241, 0.10) 0%,
+    var(--color-surface-raised) 35%
   );
 }
 
 /* --------------------------------------------------------------------------
-   8. TABLE HOVER
+   8. TABLES
    -------------------------------------------------------------------------- */
 
-[data-theme="dark"] .data-table thead {
+[data-theme="dark"] .data-table {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .data-table thead th {
   background: var(--color-surface-sunken);
+  color: var(--color-text-tertiary);
+  border-bottom-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .data-table tbody tr {
+  border-bottom-color: var(--color-border-default);
+  transition: background 150ms ease;
 }
 
 [data-theme="dark"] .data-table tbody tr:hover {
   background: rgba(255, 255, 255, 0.03);
 }
 
-[data-theme="dark"] .data-table tbody tr {
-  border-bottom-color: var(--color-border-default);
-}
-
-[data-theme="dark"] .data-table-wrap {
-  border-color: var(--color-border-strong);
-  background: var(--color-surface);
+[data-theme="dark"] .data-table tbody td {
+  color: var(--color-text-secondary);
 }
 
 [data-theme="dark"] .data-table tr.subtotal-row {
@@ -220,241 +275,302 @@
 
 [data-theme="dark"] .data-table tr.subtotal-row td {
   border-top-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+[data-theme="dark"] .table-add-row {
+  color: var(--color-text-tertiary);
+  border-top-color: var(--color-border-default);
+  transition: background 150ms ease, color 150ms ease;
 }
 
 [data-theme="dark"] .table-add-row:hover {
-  background: rgba(108, 99, 255, 0.08);
+  background: rgba(99, 102, 241, 0.06);
   color: var(--color-indigo-400);
 }
 
+[data-theme="dark"] .table-subtotal-row {
+  background: var(--color-surface-sunken);
+  border-top-color: var(--color-border-strong);
+  color: var(--color-text-secondary);
+}
+
 /* --------------------------------------------------------------------------
-   9. BUTTON SHADOWS
+   9. BUTTONS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .btn--primary {
-  background-color: var(--color-indigo-500);
-  border-color: var(--color-indigo-400);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.08) inset,
-    0 1px 3px rgba(108, 99, 255, 0.35);
+  background: var(--color-indigo-500);
+  border-color: var(--color-indigo-500);
+  color: #FFFFFF;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08) inset;
+  transition: background 200ms ease, box-shadow 200ms ease;
 }
 
 [data-theme="dark"] .btn--primary:hover {
-  background-color: var(--color-indigo-400);
-  border-color: var(--color-indigo-300);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.10) inset,
-    0 2px 8px rgba(108, 99, 255, 0.45);
+  background: var(--color-indigo-400);
+  border-color: var(--color-indigo-400);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.10) inset,
+              0 0 0 3px rgba(99, 102, 241, 0.20);
 }
 
 [data-theme="dark"] .btn--secondary {
-  background-color: var(--color-surface-raised);
+  background: var(--color-surface-raised);
   border-color: var(--color-border-strong);
   color: var(--color-text-primary);
-  box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.05) inset,
-    0 1px 2px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+  transition: background 200ms ease, border-color 200ms ease;
 }
 
 [data-theme="dark"] .btn--secondary:hover {
-  background-color: var(--color-surface-sunken);
-  border-color: var(--color-border-strong);
+  background: var(--color-surface-sunken);
+  border-color: var(--color-text-tertiary);
+  color: var(--color-text-primary);
 }
 
 [data-theme="dark"] .btn--ghost {
   color: var(--color-text-secondary);
+  transition: background 200ms ease, color 200ms ease;
 }
 
 [data-theme="dark"] .btn--ghost:hover {
-  background-color: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--color-text-primary);
 }
 
 [data-theme="dark"] .btn--destructive {
-  box-shadow: 0 1px 3px rgba(255, 71, 87, 0.35);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.35);
+  color: var(--color-red-400);
+  transition: background 200ms ease;
 }
 
 [data-theme="dark"] .btn--destructive:hover {
-  box-shadow: 0 2px 8px rgba(255, 71, 87, 0.45);
+  background: rgba(239, 68, 68, 0.20);
+  border-color: var(--color-red-500);
 }
 
 [data-theme="dark"] .btn--indigo-subtle {
-  background-color: rgba(108, 99, 255, 0.12);
-  border-color: rgba(108, 99, 255, 0.25);
+  background: var(--color-indigo-100);
+  border-color: var(--color-indigo-200);
   color: var(--color-indigo-300);
+  transition: background 200ms ease;
 }
 
 [data-theme="dark"] .btn--indigo-subtle:hover {
-  background-color: rgba(108, 99, 255, 0.18);
-  border-color: rgba(108, 99, 255, 0.35);
+  background: rgba(99, 102, 241, 0.20);
+  border-color: rgba(99, 102, 241, 0.35);
 }
 
 /* --------------------------------------------------------------------------
    10. COMMAND PALETTE
    -------------------------------------------------------------------------- */
 
+[data-theme="dark"] .cp-overlay {
+  background: rgba(0, 0, 0, 0.75);
+}
+
 [data-theme="dark"] .cp-dialog {
   background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
+  border: 1px solid var(--color-border-strong);
   box-shadow:
     0 0 0 1px var(--color-border-strong),
-    0 32px 64px rgba(0, 0, 0, 0.60),
-    0 8px 24px rgba(0, 0, 0, 0.40);
+    0 32px 80px rgba(0, 0, 0, 0.65),
+    0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
 [data-theme="dark"] .cp-search-wrap {
-  border-bottom-color: var(--color-border-strong);
-}
-
-[data-theme="dark"] .cp-item:hover,
-[data-theme="dark"] .cp-item[aria-selected="true"],
-[data-theme="dark"] .cp-item.cp-selected {
-  background: rgba(255, 255, 255, 0.05);
-}
-
-[data-theme="dark"] .cp-item-icon {
-  background: var(--color-surface-sunken);
-  border: 1px solid var(--color-border-default);
-}
-
-[data-theme="dark"] .cp-footer {
-  background: var(--color-surface-sunken);
-  border-top-color: var(--color-border-strong);
-}
-
-[data-theme="dark"] .cp-overlay {
-  background: rgba(0, 0, 0, 0.70);
+  border-bottom-color: var(--color-border-default);
 }
 
 [data-theme="dark"] .cp-input {
   color: var(--color-text-primary);
 }
 
-/* --------------------------------------------------------------------------
-   11. INPUTS IN DARK MODE
-   -------------------------------------------------------------------------- */
+[data-theme="dark"] .cp-input::placeholder {
+  color: var(--color-text-tertiary);
+}
 
-[data-theme="dark"] .input,
-[data-theme="dark"] .select,
-[data-theme="dark"] .textarea {
-  background: var(--color-surface-sunken);
-  border-color: var(--color-border-strong);
+[data-theme="dark"] .cp-item {
+  color: var(--color-text-secondary);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+[data-theme="dark"] .cp-item:hover,
+[data-theme="dark"] .cp-item[aria-selected="true"],
+[data-theme="dark"] .cp-item.cp-selected {
+  background: rgba(255, 255, 255, 0.05);
   color: var(--color-text-primary);
 }
 
-[data-theme="dark"] .input:hover,
-[data-theme="dark"] .select:hover,
-[data-theme="dark"] .textarea:hover {
-  border-color: var(--color-text-tertiary);
+[data-theme="dark"] .cp-item-icon {
+  background: var(--color-surface-sunken);
+  border: 1px solid var(--color-border-default);
+  color: var(--color-text-tertiary);
 }
 
-[data-theme="dark"] .input:focus,
-[data-theme="dark"] .select:focus,
-[data-theme="dark"] .textarea:focus {
-  border-color: var(--color-indigo-400);
-  background: var(--color-surface);
+[data-theme="dark"] .cp-footer {
+  background: var(--color-surface-sunken);
+  border-top-color: var(--color-border-default);
+  color: var(--color-text-tertiary);
 }
 
 /* --------------------------------------------------------------------------
-   12. TAGS & PILLS IN DARK MODE
+   11. INPUTS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .input,
+[data-theme="dark"] select.input,
+[data-theme="dark"] .textarea {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-default);
+  color: var(--color-text-primary);
+  transition: border-color 150ms ease, background 150ms ease, box-shadow 150ms ease;
+}
+
+[data-theme="dark"] .input::placeholder,
+[data-theme="dark"] .textarea::placeholder {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .input:hover,
+[data-theme="dark"] select.input:hover,
+[data-theme="dark"] .textarea:hover {
+  border-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .input:focus,
+[data-theme="dark"] select.input:focus,
+[data-theme="dark"] .textarea:focus {
+  border-color: var(--color-indigo-500);
+  background: var(--color-surface);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.18);
+}
+
+[data-theme="dark"] .input[disabled],
+[data-theme="dark"] .input:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Search input icon */
+[data-theme="dark"] .input-search-icon {
+  color: var(--color-text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   12. TAGS & STATUS PILLS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .tag--indigo {
-  background: rgba(108, 99, 255, 0.15);
-  border-color: rgba(108, 99, 255, 0.30);
+  background: var(--color-indigo-100);
+  border-color: var(--color-indigo-200);
   color: var(--color-indigo-300);
 }
 
 [data-theme="dark"] .tag--teal {
-  background: rgba(78, 205, 196, 0.12);
-  border-color: rgba(78, 205, 196, 0.25);
+  background: var(--color-teal-50);
+  border-color: rgba(20, 184, 166, 0.25);
   color: var(--color-teal-300);
 }
 
-[data-theme="dark"] .tag--coral {
-  background: rgba(255, 107, 107, 0.12);
-  border-color: rgba(255, 107, 107, 0.25);
-  color: var(--color-coral-300);
-}
-
-[data-theme="dark"] .tag--amber {
-  background: rgba(255, 217, 61, 0.10);
-  border-color: rgba(255, 217, 61, 0.20);
-  color: var(--color-amber-300);
-}
-
+[data-theme="dark"] .tag--coral,
 [data-theme="dark"] .tag--red {
-  background: rgba(255, 71, 87, 0.12);
-  border-color: rgba(255, 71, 87, 0.25);
+  background: var(--color-red-50);
+  border-color: rgba(239, 68, 68, 0.25);
   color: var(--color-red-300);
 }
 
+[data-theme="dark"] .tag--amber {
+  background: var(--color-amber-50);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: var(--color-amber-300);
+}
+
+/* Health pills — semantic only */
 [data-theme="dark"] .health-pill--excellent {
-  background: rgba(78, 205, 196, 0.12);
-  border-color: rgba(78, 205, 196, 0.25);
+  background: rgba(20, 184, 166, 0.10);
+  border-color: rgba(20, 184, 166, 0.22);
   color: var(--color-teal-300);
 }
 
 [data-theme="dark"] .health-pill--good {
-  background: rgba(108, 99, 255, 0.12);
-  border-color: rgba(108, 99, 255, 0.25);
+  background: var(--color-indigo-100);
+  border-color: var(--color-indigo-200);
   color: var(--color-indigo-300);
 }
 
 [data-theme="dark"] .health-pill--caution {
-  background: rgba(255, 217, 61, 0.10);
-  border-color: rgba(255, 217, 61, 0.20);
+  background: var(--color-amber-50);
+  border-color: rgba(245, 158, 11, 0.22);
   color: var(--color-amber-300);
 }
 
 [data-theme="dark"] .health-pill--poor {
-  background: rgba(255, 107, 107, 0.12);
-  border-color: rgba(255, 107, 107, 0.25);
-  color: var(--color-coral-300);
+  background: rgba(239, 68, 68, 0.08);
+  border-color: rgba(239, 68, 68, 0.20);
+  color: var(--color-red-400);
 }
 
 [data-theme="dark"] .health-pill--critical {
-  background: rgba(255, 71, 87, 0.12);
-  border-color: rgba(255, 71, 87, 0.25);
+  background: rgba(239, 68, 68, 0.12);
+  border-color: rgba(239, 68, 68, 0.28);
   color: var(--color-red-300);
 }
 
+[data-theme="dark"] .health-pill--warning {
+  background: var(--color-amber-50);
+  border-color: rgba(245, 158, 11, 0.22);
+  color: var(--color-amber-400);
+}
+
 /* --------------------------------------------------------------------------
-   13. PROGRESS BAR IN DARK MODE
+   13. PROGRESS BAR
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .progress-bar {
   background: var(--color-surface-sunken);
 }
 
+[data-theme="dark"] .progress-fill {
+  background: var(--color-indigo-500);
+}
+
 /* --------------------------------------------------------------------------
-   14. POPOVER IN DARK MODE
+   14. POPOVER
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .popover {
   background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
+  border: 1px solid var(--color-border-strong);
   box-shadow:
     0 0 0 1px var(--color-border-strong),
-    0 8px 24px rgba(0, 0, 0, 0.45),
-    0 2px 8px rgba(0, 0, 0, 0.30);
+    0 12px 32px rgba(0, 0, 0, 0.50),
+    0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+[data-theme="dark"] .popover-item {
+  color: var(--color-text-secondary);
+  transition: background 150ms ease, color 150ms ease;
 }
 
 [data-theme="dark"] .popover-item:hover {
   background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-primary);
 }
 
 [data-theme="dark"] .popover-divider {
-  background: var(--color-border-strong);
+  background: var(--color-border-default);
 }
 
 /* --------------------------------------------------------------------------
-   15. SUMMARY PANEL IN DARK MODE
+   15. SUMMARY PANEL
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .summary-price-input {
-  background: rgba(108, 99, 255, 0.10);
-  border-color: rgba(108, 99, 255, 0.25);
+  background: var(--color-indigo-50);
+  border-color: var(--color-indigo-200);
 }
 
 [data-theme="dark"] .summary-price-input-value {
@@ -462,21 +578,21 @@
 }
 
 [data-theme="dark"] .summary-price-input-label {
-  color: var(--color-indigo-400);
+  color: var(--color-text-tertiary);
 }
 
 [data-theme="dark"] .summary-price-input-sub {
-  color: rgba(158, 152, 242, 0.70);
+  color: var(--color-text-tertiary);
 }
 
 /* --------------------------------------------------------------------------
-   16. SECTION INSIGHT IN DARK MODE
+   16. SECTION INSIGHT STRIP
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .section-insight {
-  background: rgba(108, 99, 255, 0.10);
-  border-top-color: rgba(108, 99, 255, 0.20);
-  color: var(--color-indigo-300);
+  background: var(--color-indigo-50);
+  border-top-color: var(--color-indigo-200);
+  color: var(--color-text-secondary);
 }
 
 [data-theme="dark"] .section-insight-icon {
@@ -484,30 +600,25 @@
 }
 
 /* --------------------------------------------------------------------------
-   17. CRAFT CARD IN DARK MODE
+   17. CRAFT CARDS (Onboarding)
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .craft-card {
   background: var(--color-surface-raised);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border-default);
+  transition: border-color 200ms ease, background 200ms ease, box-shadow 200ms ease;
 }
 
 [data-theme="dark"] .craft-card:hover {
-  border-color: var(--color-indigo-400);
-  background: rgba(108, 99, 255, 0.10);
-  box-shadow:
-    0 0 0 1px rgba(108, 99, 255, 0.30),
-    0 14px 36px rgba(108, 99, 255, 0.18),
-    0 4px 10px rgba(108, 99, 255, 0.12);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
+  box-shadow: 0 0 0 1px var(--color-border-strong);
 }
 
 [data-theme="dark"] .craft-card--selected {
-  border-color: var(--color-indigo-400) !important;
-  background: rgba(108, 99, 255, 0.15) !important;
-  box-shadow:
-    0 0 0 1px var(--color-indigo-500),
-    0 0 0 4px rgba(108, 99, 255, 0.18),
-    0 10px 28px rgba(108, 99, 255, 0.22) !important;
+  border-color: var(--color-indigo-500) !important;
+  background: var(--color-indigo-50) !important;
+  box-shadow: 0 0 0 1px var(--color-indigo-500) !important;
 }
 
 [data-theme="dark"] .craft-card--selected .craft-card-name {
@@ -519,13 +630,13 @@
 }
 
 /* --------------------------------------------------------------------------
-   18. PRICE CARD IN DARK MODE
+   18. PRICE CARDS
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .price-card--main {
-  border-color: var(--color-indigo-600);
-  background: rgba(108, 99, 255, 0.10);
-  box-shadow: 0 0 0 1px var(--color-indigo-600);
+  background: var(--color-indigo-50);
+  border-color: var(--color-indigo-500);
+  box-shadow: 0 0 0 1px var(--color-indigo-500);
 }
 
 [data-theme="dark"] .price-card--main .price-card-value {
@@ -533,42 +644,68 @@
 }
 
 /* --------------------------------------------------------------------------
-   19. FILTER TABS IN DARK MODE
+   19. FILTER TABS & SECTION NAV
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .filter-tabs {
   background: var(--color-surface-sunken);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .filter-tab {
+  color: var(--color-text-tertiary);
+  transition: background 150ms ease, color 150ms ease;
+}
+
+[data-theme="dark"] .filter-tab:hover {
+  color: var(--color-text-secondary);
 }
 
 [data-theme="dark"] .filter-tab.active {
   background: var(--color-surface-raised);
-  color: var(--color-indigo-300);
+  color: var(--color-text-primary);
+  box-shadow: 0 0 0 1px var(--color-border-default);
 }
 
 [data-theme="dark"] .section-nav-strip {
   background: var(--color-surface-sunken);
-  border-color: var(--color-border-strong);
+  border-color: var(--color-border-default);
+}
+
+/* Section nav items — icons should be neutral by default */
+[data-theme="dark"] .section-nav-item {
+  color: var(--color-text-tertiary);
+  transition: color 150ms ease, background 150ms ease;
+}
+
+[data-theme="dark"] .section-nav-item:hover {
+  color: var(--color-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 [data-theme="dark"] .section-nav-item.active {
   background: var(--color-surface-raised);
-  color: var(--color-indigo-300);
-  border-color: var(--color-border-strong);
+  color: var(--color-indigo-400);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .section-nav .section-nav-item svg {
+  color: inherit;
+  opacity: 1;
 }
 
 /* --------------------------------------------------------------------------
-   20. KBD / SHORTCUT BADGE IN DARK MODE
+   20. KBD / SHORTCUT BADGES
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] kbd {
   background: var(--color-surface-raised);
   border-color: var(--color-border-strong);
-  color: var(--color-text-secondary);
+  color: var(--color-text-tertiary);
 }
 
 /* --------------------------------------------------------------------------
-   21. SKELETON IN DARK MODE
+   21. SKELETON LOADING
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .skeleton {
@@ -582,11 +719,16 @@
 }
 
 /* --------------------------------------------------------------------------
-   22. SCROLLBAR IN DARK MODE
+   22. SCROLLBAR
    -------------------------------------------------------------------------- */
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--color-surface-sunken);
+}
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
   background: var(--color-border-strong);
+  border-radius: 4px;
 }
 
 [data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
@@ -594,37 +736,42 @@
 }
 
 /* --------------------------------------------------------------------------
-   23. DANGER ZONE IN DARK MODE
+   23. DANGER ZONE
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .danger-zone {
-  background: rgba(255, 71, 87, 0.06);
-  border-color: rgba(255, 71, 87, 0.25);
+  background: rgba(239, 68, 68, 0.05);
+  border-color: rgba(239, 68, 68, 0.20);
 }
 
 [data-theme="dark"] .danger-zone-header {
-  background: rgba(255, 71, 87, 0.10);
-  border-bottom-color: rgba(255, 71, 87, 0.25);
+  background: rgba(239, 68, 68, 0.08);
+  border-bottom-color: rgba(239, 68, 68, 0.20);
 }
 
 /* --------------------------------------------------------------------------
-   24. TOGGLE IN DARK MODE
+   24. TOGGLE
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .toggle-track {
   background: var(--color-border-strong);
+  transition: background 200ms ease;
 }
 
 [data-theme="dark"] .toggle input:checked ~ .toggle-track {
   background: var(--color-indigo-500);
 }
 
+[data-theme="dark"] .toggle-thumb {
+  background: #FFFFFF;
+}
+
 /* --------------------------------------------------------------------------
-   25. REVEAL CARD IN DARK MODE
+   25. REVEAL CARD
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .reveal-card-header {
-  background: linear-gradient(160deg, rgba(108, 99, 255, 0.12) 0%, var(--color-surface) 100%);
+  background: linear-gradient(160deg, rgba(99, 102, 241, 0.10) 0%, transparent 100%);
 }
 
 [data-theme="dark"] .reveal-price {
@@ -632,25 +779,27 @@
 }
 
 /* --------------------------------------------------------------------------
-   26. SIMULATOR PRICE DISPLAY IN DARK MODE
+   26. SLIDER (range input)
    -------------------------------------------------------------------------- */
 
-[data-theme="dark"] .sim-price-display {
-  background: linear-gradient(160deg, rgba(108, 99, 255, 0.10) 0%, var(--color-surface) 100%);
-  border-color: rgba(108, 99, 255, 0.20);
+[data-theme="dark"] .slider {
+  background: var(--color-border-strong);
 }
 
-[data-theme="dark"] .sim-price-display-value {
-  color: var(--color-indigo-300);
+[data-theme="dark"] .slider::-webkit-slider-thumb {
+  background: var(--color-indigo-400);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-indigo-500);
 }
 
-[data-theme="dark"] .sim-col-active {
-  background: rgba(108, 99, 255, 0.12) !important;
-  color: var(--color-indigo-300);
+[data-theme="dark"] .slider::-moz-range-thumb {
+  background: var(--color-indigo-400);
+  border: 2px solid var(--color-surface);
+  box-shadow: 0 0 0 2px var(--color-indigo-500);
 }
 
 /* --------------------------------------------------------------------------
-   27. FORM UTILITY DARK MODE
+   27. FORM UTILITY CLASSES
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] .input-label {
@@ -661,10 +810,12 @@
   color: var(--color-text-tertiary);
 }
 
+[data-theme="dark"] .input-helper--error {
+  color: var(--color-red-400);
+}
+
 [data-theme="dark"] .input-prefix,
-[data-theme="dark"] .input-suffix,
-[data-theme="dark"] .input-currency-symbol,
-[data-theme="dark"] .input-unit {
+[data-theme="dark"] .input-suffix {
   color: var(--color-text-tertiary);
 }
 
@@ -672,33 +823,347 @@
   border-color: var(--color-border-strong);
   color: var(--color-text-secondary);
   background: transparent;
+  transition: border-color 150ms ease, background 150ms ease, color 150ms ease;
 }
 
 [data-theme="dark"] .radio-option:hover {
-  background: var(--color-surface-sunken);
-  border-color: var(--color-text-tertiary);
+  background: rgba(255, 255, 255, 0.03);
+  border-color: var(--color-border-strong);
   color: var(--color-text-primary);
 }
 
 [data-theme="dark"] .radio-option--selected,
 [data-theme="dark"] .radio-option:has(input[type="radio"]:checked) {
   border-color: var(--color-indigo-500);
-  background: rgba(108, 99, 255, 0.10);
+  background: var(--color-indigo-50);
   color: var(--color-indigo-300);
 }
 
 /* --------------------------------------------------------------------------
-   28. BREAKDOWN TABLE DARK MODE
+   28. BREAKDOWN TABLE
    -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .bd-table th {
+  color: var(--color-text-tertiary);
+  border-bottom-color: var(--color-border-strong);
+}
+
+[data-theme="dark"] .bd-table td {
+  color: var(--color-text-secondary);
+  border-bottom-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .bd-table tr.bd-subtotal td {
+  color: var(--color-text-primary);
+  border-top-color: var(--color-border-strong);
+}
 
 [data-theme="dark"] .bd-table tr.bd-total td {
   color: var(--color-teal-300);
-  background: rgba(108, 99, 255, 0.08);
-  border-bottom-color: var(--color-indigo-500);
+  background: rgba(20, 184, 166, 0.06);
+  border-top-color: var(--color-border-strong);
+  border-bottom-color: var(--color-teal-600);
 }
 
 /* --------------------------------------------------------------------------
-   29. PRINT STYLES
+   29. ICON COLOR SYSTEM
+   Icons use neutral colors by default.
+   Only semantic state (success / warning / danger) gets color.
+   -------------------------------------------------------------------------- */
+
+/* Default SVG icons inherit text color — don't override globally */
+
+/* Warning icons — amber */
+[data-theme="dark"] .insight-card--warning svg,
+[data-theme="dark"] .insight-card--warning .icon {
+  color: var(--color-amber-400);
+}
+
+/* Dashboard snapshot bar */
+[data-theme="dark"] .snapshot-bar {
+  background: var(--color-surface);
+  border-bottom-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .snapshot-metric-label {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .snapshot-metric-value {
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .snapshot-attention-btn {
+  background: var(--color-amber-50);
+  border-color: rgba(245, 158, 11, 0.25);
+  color: var(--color-amber-400);
+}
+
+[data-theme="dark"] .snapshot-attention-btn:hover {
+  background: rgba(245, 158, 11, 0.14);
+}
+
+/* --------------------------------------------------------------------------
+   30. PRODUCT DETAIL (pricing & section icons)
+   -------------------------------------------------------------------------- */
+
+/* Product section header icons — muted neutral */
+[data-theme="dark"] .pd-section-header svg {
+  color: var(--color-text-tertiary);
+}
+
+/* Insight icons in product detail */
+[data-theme="dark"] .pd-insight-icon {
+  color: var(--color-indigo-400);
+}
+
+/* Platform cards in fees */
+[data-theme="dark"] .platform-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .platform-card-emoji {
+  filter: none;
+}
+
+/* --------------------------------------------------------------------------
+   31. CHIPS & QUICK ACTIONS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .chip {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-default);
+  color: var(--color-text-secondary);
+  transition: background 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+[data-theme="dark"] .chip:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .chip--selected,
+[data-theme="dark"] .chip.chip--selected {
+  background: var(--color-indigo-100);
+  border-color: var(--color-indigo-500);
+  color: var(--color-indigo-300);
+}
+
+/* --------------------------------------------------------------------------
+   32. PRODUCT LIST & LIBRARY
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .product-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+  transition: border-color 200ms ease, background 200ms ease;
+}
+
+[data-theme="dark"] .product-card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-raised);
+}
+
+[data-theme="dark"] .material-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+/* --------------------------------------------------------------------------
+   33. SETTINGS PAGE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .settings-row {
+  border-bottom-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .settings-row-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .settings-row-sub {
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   34. EMPTY STATE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .empty-state-icon {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .empty-state-title {
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .empty-state-body {
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   35. RESULT / METRIC CARDS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .result-metric-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+/* --------------------------------------------------------------------------
+   36. SIMULATOR
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .sim-scenario-table tbody tr:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="dark"] .sim-slider-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+/* Simulator current row highlight — explicit dark override */
+[data-theme="dark"] .sim-row-current {
+  background: rgba(99, 102, 241, 0.12) !important;
+}
+
+[data-theme="dark"] .sim-row-current td {
+  color: var(--color-text-primary) !important;
+}
+
+[data-theme="dark"] .sim-row-indicator {
+  color: var(--color-indigo-400);
+}
+
+/* --------------------------------------------------------------------------
+   37. EXPORT PANEL
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .export-panel {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  box-shadow:
+    0 0 0 1px var(--color-border-strong),
+    0 24px 64px rgba(0, 0, 0, 0.60),
+    0 8px 24px rgba(0, 0, 0, 0.40);
+}
+
+/* --------------------------------------------------------------------------
+   38. TOOLTIP
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .tooltip {
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text-primary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* --------------------------------------------------------------------------
+   39. INSIGHTS PAGE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .insight-card {
+  background: var(--color-surface);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .insight-card--positive svg {
+  color: var(--color-teal-400);
+}
+
+[data-theme="dark"] .insight-card--warning svg {
+  color: var(--color-amber-400);
+}
+
+[data-theme="dark"] .insight-card--negative svg {
+  color: var(--color-red-400);
+}
+
+[data-theme="dark"] .insight-card--neutral svg {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .insight-group-label {
+  color: var(--color-text-tertiary);
+}
+
+/* --------------------------------------------------------------------------
+   40. LIBRARY ROW STATUS
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .row-stale {
+  background: rgba(245, 158, 11, 0.04);
+}
+
+[data-theme="dark"] .row-stale:hover {
+  background: rgba(245, 158, 11, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   41. BATCH TOGGLE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .batch-toggle {
+  background: var(--color-surface-sunken);
+  border-color: var(--color-border-default);
+}
+
+[data-theme="dark"] .batch-toggle-option {
+  color: var(--color-text-tertiary);
+  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+[data-theme="dark"] .batch-toggle-option.active {
+  background: var(--color-surface-raised);
+  color: var(--color-indigo-300);
+  box-shadow: 0 0 0 1px var(--color-border-default);
+}
+
+/* --------------------------------------------------------------------------
+   42. PRICE HISTORY TIMELINE
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .price-history-timeline::before {
+  background: var(--color-border-default);
+}
+
+[data-theme="dark"] .timeline-node-dot {
+  background: var(--color-border-strong);
+  border-color: var(--color-surface);
+}
+
+[data-theme="dark"] .timeline-node.current .timeline-node-dot {
+  background: var(--color-indigo-500);
+  border-color: var(--color-indigo-100);
+}
+
+[data-theme="dark"] .timeline-node-price {
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] .timeline-node-date {
+  color: var(--color-text-tertiary);
+}
+
+[data-theme="dark"] .timeline-node-note {
+  color: var(--color-text-secondary);
+}
+
+/* --------------------------------------------------------------------------
+   43. BREAKDOWN CHARTS (semantic colors — no change needed as tokens handle it)
+   The teal/amber/red/indigo segment colors come from base.css token overrides
+   -------------------------------------------------------------------------- */
+
+[data-theme="dark"] .breakdown-bar {
+  background: var(--color-surface-sunken);
+}
+
+/* --------------------------------------------------------------------------
+   PRINT STYLES
    -------------------------------------------------------------------------- */
 
 @media print {

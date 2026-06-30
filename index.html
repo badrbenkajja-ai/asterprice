@@ -133,16 +133,16 @@
 
         <!-- Hero: editable recommended price -->
         <div class="sp-price-hero">
-          <p class="sp-price-label">Recommended Price</p>
+          <p class="sp-price-label" data-tooltip="The price we recommend based on your costs and target margin">Recommended Price</p>
           <div class="sp-price-input-wrap">
-            <input type="text" class="sp-price-input" id="summary-price" value="$0.00" aria-label="Your selling price">
+            <input type="text" class="sp-price-input" id="summary-price" value="—" aria-label="Your selling price">
           </div>
-          <p class="sp-price-etsy">Marketplace price: <span id="summary-etsy-price">—</span></p>
+          <p class="sp-price-etsy">Customer Pays: <span id="summary-etsy-price" data-tooltip="The price shown on Etsy, which may include a marketplace markup">—</span></p>
         </div>
 
         <!-- Margin ring -->
         <div class="sp-ring-section">
-          <div class="margin-ring-wrap">
+          <div class="margin-ring-wrap" data-tooltip="Profit as a % of selling price, calculated after all costs and fees">
             <svg class="margin-ring-svg" viewBox="0 0 80 80" aria-hidden="true">
               <circle class="margin-ring-track" cx="40" cy="40" r="34" fill="none" stroke-width="6"/>
               <circle class="margin-ring-fill" id="summary-ring-fill" cx="40" cy="40" r="34" fill="none" stroke-width="6"
@@ -150,24 +150,28 @@
                 transform="rotate(-90 40 40)"/>
             </svg>
             <div class="margin-ring-center">
-              <span class="margin-ring-pct" id="summary-margin-pct">0%</span>
+              <span class="margin-ring-pct" id="summary-margin-pct">—</span>
               <span class="margin-ring-sub">Margin</span>
             </div>
           </div>
         </div>
 
-        <!-- 4-metric grid -->
+        <!-- metric grid -->
         <div class="sp-metrics">
           <div class="sp-metric">
-            <span class="sp-metric-label">Production Cost</span>
-            <span class="sp-metric-value sp-metric-value--cost" id="summary-cost">$0.00</span>
+            <span class="sp-metric-label" data-tooltip="Total materials, labor, packaging, and overhead per unit">Production Cost</span>
+            <span class="sp-metric-value sp-metric-value--cost" id="summary-cost">—</span>
           </div>
           <div class="sp-metric">
-            <span class="sp-metric-label">Net Profit</span>
-            <span class="sp-metric-value sp-metric-value--profit" id="summary-profit">$0.00</span>
+            <span class="sp-metric-label" data-tooltip="Platform fees deducted from your sale (Etsy listing, transaction, and payment fees)">Marketplace Fees</span>
+            <span class="sp-metric-value" id="summary-fees">—</span>
           </div>
           <div class="sp-metric sp-metric--full">
-            <span class="sp-metric-label">Effective Rate / Hour</span>
+            <span class="sp-metric-label" data-tooltip="What you keep after covering all production costs and platform fees">Net Profit</span>
+            <span class="sp-metric-value sp-metric-value--profit" id="summary-profit">—</span>
+          </div>
+          <div class="sp-metric sp-metric--full">
+            <span class="sp-metric-label" data-tooltip="Your effective hourly earnings based on total labor time invested">Effective Rate / Hour</span>
             <span class="sp-metric-value" id="summary-hourly">—</span>
           </div>
         </div>

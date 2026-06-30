@@ -1219,22 +1219,29 @@
   box-shadow: var(--shadow-low);
   cursor: pointer;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
-    border-color var(--dur-fast) var(--ease-standard),
-    box-shadow   var(--dur-fast) var(--ease-standard),
-    transform    var(--dur-fast) var(--ease-spring);
+    border-color 220ms ease-out,
+    box-shadow   220ms ease-out,
+    transform    180ms ease-out;
 }
 
 .product-card:hover {
-  border-color: var(--color-indigo-200);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.10), 0 4px 12px rgba(0, 0, 0, 0.06);
-  transform: translateY(-4px);
+  border-color: var(--color-border-strong);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.10), 0 3px 8px rgba(0, 0, 0, 0.06);
+  transform: translateY(-2px);
   text-decoration: none;
 }
 
 .product-card:active {
-  transform: translateY(-1px);
+  transform: scale(0.99);
   box-shadow: var(--shadow-card);
+  transition-duration: 80ms;
+}
+
+.product-card:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px rgba(99, 102, 241, 0.60);
 }
 
 /* Show card actions on hover/focus-within */
@@ -1338,9 +1345,12 @@
   cursor: pointer;
   white-space: nowrap;
   transition:
-    background var(--dur-fast),
-    color       var(--dur-fast);
+    background   180ms ease-out,
+    color        180ms ease-out,
+    box-shadow   180ms ease-out,
+    transform    120ms ease-out;
   user-select: none;
+  -webkit-tap-highlight-color: transparent;
   border: 1px solid transparent;
 }
 
@@ -1349,12 +1359,22 @@
   color: var(--color-text-primary);
 }
 
+.section-nav-item:active {
+  transform: scale(0.97);
+  transition-duration: 60ms;
+}
+
 .section-nav-item.active {
   background: var(--color-surface);
   color: var(--color-indigo-600);
   font-weight: 600;
   border-color: var(--color-border-default);
   box-shadow: var(--shadow-low);
+}
+
+.section-nav-item:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px rgba(99, 102, 241, 0.55);
 }
 
 /* Collapsible product section */
@@ -3527,8 +3547,12 @@
 .sim-scenario-table thead tr { border-bottom: 2px solid var(--color-border-default); }
 .sim-scenario-table th { padding: 8px 0; text-align: left; color: var(--color-text-tertiary); font-weight: 500; }
 .sim-scenario-table th:not(:first-child) { padding: 8px 12px; text-align: right; }
-.sim-scenario-table tbody tr { cursor: pointer; }
+.sim-scenario-table tbody tr { cursor: pointer; transition: background 120ms ease; }
 .sim-scenario-table tbody tr:hover { background: var(--color-surface-sunken); }
+
+.sim-row-current { background: var(--color-indigo-50); font-weight: 600; }
+.sim-row-current td { color: var(--color-text-primary) !important; }
+.sim-row-indicator { color: var(--color-indigo-500); font-weight: 700; }
 
 /* --------------------------------------------------------------------------
    R17. EXPORT PANEL

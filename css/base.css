@@ -163,18 +163,73 @@
    -------------------------------------------------------------------------- */
 
 [data-theme="dark"] {
-  --color-bg:              #0F0F13;
-  --color-surface:         #1A1A24;
-  --color-surface-raised:  #22222E;
-  --color-surface-sunken:  #13131A;
-  --color-surface-overlay: rgba(34, 34, 46, 0.90);
-  --color-border-default:  #2A2A38;
-  --color-border-strong:   #3A3A50;
+  /* Backgrounds — blue-slate depth hierarchy */
+  --color-bg:              #0B1020;
+  --color-surface:         #111827;
+  --color-surface-raised:  #162032;
+  --color-surface-sunken:  #080E18;
+  --color-surface-overlay: rgba(11, 16, 32, 0.94);
 
-  --color-text-primary:    #F0F0F8;
-  --color-text-secondary:  #8896A8;
-  --color-text-tertiary:   #555B6E;
-  --color-text-link:       #9E98F2;
+  /* Borders — subtle structural lines */
+  --color-border-default:  #243244;
+  --color-border-strong:   #2E3E57;
+  --color-border-error:    #7F1D1D;
+
+  /* Text — high-contrast readable hierarchy */
+  --color-text-primary:    #F8FAFC;
+  --color-text-secondary:  #94A3B8;
+  --color-text-tertiary:   #64748B;
+  --color-text-inverse:    #0B1020;
+  --color-text-link:       #818CF8;
+
+  /* Indigo palette — vibrant but not eye-fatiguing */
+  --color-indigo-50:       rgba(99, 102, 241, 0.08);
+  --color-indigo-100:      rgba(99, 102, 241, 0.14);
+  --color-indigo-200:      rgba(99, 102, 241, 0.22);
+  --color-indigo-300:      #A5B4FC;
+  --color-indigo-400:      #818CF8;
+  --color-indigo-500:      #6366F1;
+  --color-indigo-600:      #4F46E5;
+  --color-indigo-700:      #4338CA;
+  --color-indigo-800:      #3730A3;
+  --color-indigo-900:      #312E81;
+
+  /* Teal palette — semantic healthy/positive */
+  --color-teal-50:         rgba(20, 184, 166, 0.08);
+  --color-teal-100:        rgba(20, 184, 166, 0.14);
+  --color-teal-200:        rgba(20, 184, 166, 0.22);
+  --color-teal-300:        #5EEAD4;
+  --color-teal-400:        #2DD4BF;
+  --color-teal-500:        #14B8A6;
+  --color-teal-600:        #0D9488;
+  --color-teal-700:        #0F766E;
+
+  /* Amber palette — semantic warning */
+  --color-amber-50:        rgba(245, 158, 11, 0.08);
+  --color-amber-100:       rgba(245, 158, 11, 0.14);
+  --color-amber-200:       rgba(245, 158, 11, 0.22);
+  --color-amber-300:       #FCD34D;
+  --color-amber-400:       #FBBF24;
+  --color-amber-500:       #F59E0B;
+  --color-amber-600:       #D97706;
+  --color-amber-700:       #B45309;
+
+  /* Red palette — semantic danger */
+  --color-red-50:          rgba(239, 68, 68, 0.08);
+  --color-red-100:         rgba(239, 68, 68, 0.14);
+  --color-red-300:         #FCA5A5;
+  --color-red-400:         #F87171;
+  --color-red-500:         #EF4444;
+  --color-red-600:         #DC2626;
+  --color-red-700:         #B91C1C;
+
+  /* Coral → map to red in dark mode */
+  --color-coral-50:        rgba(239, 68, 68, 0.08);
+  --color-coral-100:       rgba(239, 68, 68, 0.12);
+  --color-coral-300:       #FCA5A5;
+  --color-coral-500:       #EF4444;
+  --color-coral-600:       #DC2626;
+  --color-coral-700:       #B91C1C;
 }
 
 /* --------------------------------------------------------------------------
@@ -306,16 +361,41 @@ select {
 
 /* --------------------------------------------------------------------------
    6. FOCUS STYLES
+   Soft Indigo ring via box-shadow — never the browser default rectangle.
+   :focus-visible targets keyboard users only; mouse clicks get no ring.
    -------------------------------------------------------------------------- */
 
-:focus-visible {
-  outline: 2px solid var(--color-indigo-500);
-  outline-offset: 2px;
-  border-radius: var(--radius-xs);
+/* Kill mobile tap flash globally */
+* {
+  -webkit-tap-highlight-color: transparent;
 }
 
-:focus:not(:focus-visible) {
+/* Remove ALL outlines — we supply our own via box-shadow */
+:focus {
   outline: none;
+}
+
+/* Keyboard-only focus ring: indigo glow with surface halo */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px rgba(99, 102, 241, 0.60);
+  border-radius: var(--radius-sm);
+}
+
+/* Inputs override the generic ring with a border+glow treatment (in components.css) */
+
+/* --------------------------------------------------------------------------
+   7. TEXT SELECTION
+   -------------------------------------------------------------------------- */
+
+::selection {
+  background: rgba(108, 99, 255, 0.18);
+  color: var(--color-text-primary);
+}
+
+[data-theme="dark"] ::selection {
+  background: rgba(99, 102, 241, 0.28);
+  color: var(--color-text-primary);
 }
 
 /* --------------------------------------------------------------------------
